@@ -130,10 +130,7 @@ export const ideaWordsSchema = z.object({
   technologies: wordList,
   industries: wordList,
   audiences: wordList,
-  materials: wordList,
   verbs: wordList,
-  eras: wordList,
-  constraints: z.array(z.object({ text: z.string().min(1), word: z.string().min(1) })).min(1),
   mass: wordList,
 });
 export type IdeaWords = z.infer<typeof ideaWordsSchema>;
@@ -164,6 +161,21 @@ export const ideaSetsSchema = z.object({
         who: z.string().min(1),
         audiences: z.array(z.string().min(1)).min(1),
         solutions: z.array(z.object({ mechanism: z.string().min(1), text: z.string().min(1), models: z.array(z.string().min(1)).min(1) })).min(1),
+      }),
+    )
+    .min(1),
+});
+
+/** src/data/object-ideas.json: the matched changes and twists about everyday objects. */
+export const objectIdeasSchema = z.object({
+  _readme: z.string(),
+  objects: z
+    .array(
+      z.object({
+        object: z.string().min(1),
+        users: z.array(z.string().min(1)).min(1),
+        changes: z.array(z.object({ verb: z.string().min(1), text: z.string().min(1) })).min(1),
+        twists: z.array(z.string().startsWith('that ')).min(1),
       }),
     )
     .min(1),

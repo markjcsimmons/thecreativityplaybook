@@ -1,47 +1,75 @@
-import words from '../data/idea-words.json';
-import { indefinite } from './idea-words';
-import { pick, rngFromSeed } from './prng';
+import data from '../data/object-ideas.json';
+import { code } from './card-code';
+import { newSeed, pick, rngFromSeed } from './prng';
 
 /**
- * Product Idea Generator logic (BRIEF §8.3). An everyday object, a verb and a user.
- * The verbs are the book's own (idea-words.json); they work like the SCAMPER prompts
- * but SCAMPER itself is not in the book, so it is not named here.
+ * Product Idea Generator logic (BRIEF §8.3). An everyday object, a change to make to it and a
+ * user. The three are matched: each change was written for its object, and the user is one who
+ * could want any of that object's changes (src/data/object-ideas.json). The verbs are the book's
+ * own (idea-words.json); they work like the SCAMPER prompts but SCAMPER itself is not in the
+ * book, so it is not named here.
+ *
+ * A card's seed is a short code for what it shows, so a shared link reproduces the roll and a
+ * locked card can stay while the others change around it. A seed that is not a code (the
+ * defaults, old links) just picks at random among what fits.
  */
 export const SLOT_LABELS = ['Object', 'Verb', 'User'];
 export const SEED_COUNT = 3;
 
-const MASS = new Set(words.mass);
-const withArticle = (noun: string) => (MASS.has(noun) ? noun : indefinite(noun));
+export type Change = { verb: string; text: string };
+export type ObjectIdeas = { object: string; users: string[]; changes: Change[]; twists: string[] };
+export const OBJECT_IDEAS: ObjectIdeas[] = data.objects;
+
+const draw = <T,>(seed: string, key: string, pool: readonly T[]): T => pick(rngFromSeed(`${seed}:${key}`), pool);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const draw = (seed: string, key: string, pool: readonly string[]): string => pick(rngFromSeed(`${seed}:${key}`), pool);
+const changeKey = (item: ObjectIdeas, change: Change) => `${item.object}|${change.text}`;
 
-/** How each verb reads in a sentence; any verb not listed reads "Verb a thing, for users." */
-const FORMS: Record<string, (thing: string) => string> = {
-  combine: (t) => `Combine ${t} with something else`,
-  connect: (t) => `Connect ${t} to something else`,
-  swap: (t) => `Swap one part of ${t} for something new`,
-  eliminate: (t) => `Eliminate one part of ${t}`,
-  adapt: (t) => `Adapt ${t} to a new use`,
-};
+type Combo = { item: ObjectIdeas; change: Change; user: string };
 
-/** The one-line prompt for an object, a verb and a user. */
-export function promptText(object: string, verb: string, user: string): string {
-  const thing = withArticle(object);
-  const form = FORMS[verb];
-  return `${form ? form(thing) : `${cap(verb)} ${thing}`}, for ${user}.`;
+/** What the three seeds show. The object comes first, because it decides what the others can be. */
+function resolve(seeds: string[]): Combo {
+  const item = OBJECT_IDEAS.find((o) => code(o.object) === seeds[0]) ?? draw(seeds[0]!, 'o', OBJECT_IDEAS);
+  const change = item.changes.find((c) => code(changeKey(item, c)) === seeds[1]) ?? draw(seeds[1]!, 'v', item.changes);
+  const user = item.users.find((u) => code(u) === seeds[2]) ?? draw(seeds[2]!, 'u', item.users);
+  return { item, change, user };
+}
+
+/** The one-line prompt for a change and a user. */
+export const promptText = (change: string, user: string): string => `${change}, for ${user}.`;
+
+/**
+ * The seeds for the next roll. Locked cards keep the word they show, and the rest are chosen
+ * from what still fits them. `entropy` is only passed by tests.
+ */
+export function rerollSeeds(seeds: string[], locks: boolean[], entropy: string = newSeed()): string[] {
+  const now = resolve(seeds);
+  const [lockObject, lockVerb, lockUser] = locks;
+  const options = OBJECT_IDEAS.flatMap((item) => {
+    if (lockObject && item.object !== now.item.object) return [];
+    const changes = item.changes.filter((c) => !lockVerb || c.verb === now.change.verb);
+    const users = item.users.filter((u) => !lockUser || u === now.user);
+    return changes.length && users.length ? [{ item, changes, users }] : [];
+  });
+  const rng = rngFromSeed(entropy);
+  const same = (c: Combo) => c.change.text === now.change.text && c.user === now.user;
+  let next = now;
+  // Try again if the dice land on what is already showing.
+  for (let i = 0; i < 20 && same(next); i++) {
+    const o = pick(rng, options);
+    next = { item: o.item, change: pick(rng, o.changes), user: pick(rng, o.users) };
+  }
+  return [code(next.item.object), code(changeKey(next.item, next.change)), code(next.user)];
 }
 
 export function rollProduct(seeds: string[]) {
-  const object = draw(seeds[0]!, 'o', words.objects);
-  const verb = draw(seeds[1]!, 'v', words.verbs);
-  const user = draw(seeds[2]!, 'u', words.audiences);
+  const { item, change, user } = resolve(seeds);
   return {
     slots: [
-      { label: SLOT_LABELS[0]!, value: object },
-      { label: SLOT_LABELS[1]!, value: verb },
+      { label: SLOT_LABELS[0]!, value: item.object },
+      { label: SLOT_LABELS[1]!, value: change.verb, hint: `${cap(change.text)}.` },
       { label: SLOT_LABELS[2]!, value: user },
     ],
-    text: promptText(object, verb, user),
+    text: promptText(change.text, user),
   };
 }
 
@@ -54,6 +82,7 @@ export function rollProduct(seeds: string[]) {
  * Mark reviews this copy.
  */
 const EXAMPLE_PARTS = { object: 'umbrella', verb: 'swap', user: 'commuters' };
+const EXAMPLE_CHANGE = OBJECT_IDEAS.find((o) => o.object === EXAMPLE_PARTS.object)!.changes.find((c) => c.verb === EXAMPLE_PARTS.verb)!.text;
 export const WORKED_EXAMPLE = {
   title: 'A worked example from the book',
   steps: [
@@ -73,7 +102,7 @@ export const WORKED_EXAMPLE = {
       heading: 'Turn it into a prompt.',
       text: 'The generator gives you the same three pieces. The object is the thing, the verb is the kind of change, and the user is the person you picture using it. Here they are for this story, with the prompt they make:',
       cards: true,
-      result: promptText(EXAMPLE_PARTS.object, EXAMPLE_PARTS.verb, EXAMPLE_PARTS.user),
+      result: promptText(EXAMPLE_CHANGE, EXAMPLE_PARTS.user),
     },
     {
       heading: 'Do the rest yourself.',
@@ -82,10 +111,10 @@ export const WORKED_EXAMPLE = {
   ],
   slots: [
     { label: SLOT_LABELS[0]!, value: EXAMPLE_PARTS.object },
-    { label: SLOT_LABELS[1]!, value: EXAMPLE_PARTS.verb },
+    { label: SLOT_LABELS[1]!, value: EXAMPLE_PARTS.verb, hint: `${EXAMPLE_CHANGE}.` },
     { label: SLOT_LABELS[2]!, value: EXAMPLE_PARTS.user },
   ],
-  bridge: 'The book gets to an idea from a list of bugs. This tool gets you started from a random object, verb and user. Roll your own below.',
+  bridge: 'The book gets to an idea from a list of bugs. This tool gets you started from the other end: it deals an object, a change to make to it and someone to make it for. Roll your own below.',
 };
 
-export const QUESTION = 'What would it do? Who would use it first?';
+export const QUESTION = 'How would it work? Why would they want it?';

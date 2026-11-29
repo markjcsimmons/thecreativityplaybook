@@ -1,5 +1,7 @@
 import words from '../data/idea-words.json';
-import { pick, rngFromSeed } from './prng';
+import objectIdeas from '../data/object-ideas.json';
+import { code } from './card-code';
+import { newSeed, pick, rngFromSeed } from './prng';
 
 /**
  * Random Idea Generator logic (BRIEF §8.1). Pure functions, so the server can
@@ -31,13 +33,7 @@ const THINGS: string[] = [
   ...new Set([...words.objects, ...words.places, ...words.technologies, ...words.industries.map(industry)]),
 ];
 
-/** Twist mode's second slot mixes every other word list into one constraint. */
-const CONSTRAINTS: string[] = [
-  ...words.constraints.map((c) => `that ${c.text}`),
-  ...words.materials.map((m) => `that is made of ${m}`),
-  ...words.audiences.map((a) => `that is made for ${a}`),
-  ...words.eras.map((e) => `that belongs in ${e}`),
-];
+const TWISTS = objectIdeas.objects;
 
 export type Slot = { label: string; value: string; phrase: string };
 
@@ -46,6 +42,13 @@ const draw = (seed: string, key: string, pool: readonly string[], not?: string):
   const options = not ? pool.filter((p) => p !== not) : pool;
   return pick(rng, options);
 };
+
+/** Twist mode's two cards: an object, and a constraint written for that object. */
+function resolveTwist(seeds: string[]) {
+  const item = TWISTS.find((o) => code(o.object) === seeds[0]) ?? pick(rngFromSeed(`${seeds[0]!}:o`), TWISTS);
+  const twist = item.twists.find((t) => code(`${item.object}|${t}`) === seeds[1]) ?? pick(rngFromSeed(`${seeds[1]!}:c`), item.twists);
+  return { object: item.object, twist };
+}
 
 export function rollSlots(mode: Exclude<Mode, 'spaghetti'>, seeds: string[]): Slot[] {
   if (mode === 'connect') {
@@ -56,12 +59,33 @@ export function rollSlots(mode: Exclude<Mode, 'spaghetti'>, seeds: string[]): Sl
       { label: 'Thing B', value: b, phrase: withArticle(b) },
     ];
   }
-  const object = draw(seeds[0]!, 'o', words.objects);
-  const constraint = draw(seeds[1]!, 'c', CONSTRAINTS);
+  const { object, twist } = resolveTwist(seeds);
   return [
     { label: 'Object', value: object, phrase: withArticle(object) },
-    { label: 'Constraint', value: constraint, phrase: constraint },
+    { label: 'Constraint', value: twist, phrase: twist },
   ];
+}
+
+/**
+ * The seeds for the next roll, keeping locked cards. In Twist mode the cards depend on each
+ * other, so a seed there is a code for what the card shows. `entropy` is only passed by tests.
+ */
+export function rerollSlots(mode: Exclude<Mode, 'spaghetti'>, seeds: string[], locks: boolean[], entropy: string = newSeed()): string[] {
+  if (mode === 'connect') return seeds.map((s, i) => (locks[i] ? s : newSeed()));
+  const rng = rngFromSeed(entropy);
+  const now = resolveTwist(seeds);
+  const options = TWISTS.flatMap((item) => {
+    if (locks[0] && item.object !== now.object) return [];
+    const twists = item.twists.filter((t) => !locks[1] || t === now.twist);
+    return twists.length ? [{ object: item.object, twists }] : [];
+  });
+  let next = now;
+  // Try again if the dice land on what is already showing.
+  for (let i = 0; i < 20 && next.object === now.object && next.twist === now.twist; i++) {
+    const o = pick(rng, options);
+    next = { object: o.object, twist: pick(rng, o.twists) };
+  }
+  return [code(next.object), code(`${next.object}|${next.twist}`)];
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -76,16 +100,9 @@ export const QUESTION: Record<Exclude<Mode, 'spaghetti'>, string> = {
   twist: 'What would it look like? Who would want it?',
 };
 
-/** Spaghetti mode deals one quick prompt at a time: a verb and a thing to apply it to. */
-const TWO_THING_VERBS: Record<string, string> = { combine: 'with', connect: 'to', swap: 'for' };
-
-export function dealPrompt(seed: string): string {
-  const verb = draw(seed, 'v', words.verbs);
-  const a = draw(seed, 'x', THINGS);
-  const joiner = TWO_THING_VERBS[verb];
-  if (joiner) return `${cap(verb)} ${withArticle(a)} ${joiner} ${withArticle(draw(seed, 'y', THINGS, a))}.`;
-  return `${cap(verb)} ${withArticle(a)}.`;
-}
+/** Spaghetti mode deals one quick prompt at a time: one change to one everyday object. */
+const CHANGES: string[] = objectIdeas.objects.flatMap((o) => o.changes.map((c) => c.text));
+export const dealPrompt = (seed: string): string => `${pick(rngFromSeed(`${seed}:s`), CHANGES)}.`;
 
 export const SPAGHETTI_SECONDS = 300;
 export const SPAGHETTI_TARGET = 50;

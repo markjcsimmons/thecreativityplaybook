@@ -1,6 +1,7 @@
 import ideas from '../data/idea-sets.json';
 import biz from '../data/business-words.json';
 import words from '../data/idea-words.json';
+import { code } from './card-code';
 import { indefinite } from './idea-words';
 import { newSeed, pick, rngFromSeed } from './prng';
 
@@ -64,12 +65,6 @@ export function setsFor(f: Filters): IdeaSet[] {
   return kept.length ? kept : IDEA_SETS;
 }
 
-/** A short code for a card's content, in the characters a shared link may carry. */
-function code(text: string): string {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
-  return (h >>> 0).toString(36);
-}
 const solutionKey = (s: Solution) => `${s.mechanism}|${s.text}`;
 
 type Combo = { set: IdeaSet; audience: string; solution: Solution; model: string };

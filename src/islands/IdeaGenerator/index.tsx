@@ -7,6 +7,7 @@ import {
   SPAGHETTI_TARGET,
   WORKED_EXAMPLE,
   dealPrompt,
+  rerollSlots,
   rollSlots,
   sentence,
   type Mode,
@@ -82,7 +83,7 @@ export default function IdeaGenerator({ waitlistOpen = false }: { waitlistOpen?:
 
   const roll = () => {
     if (mode === 'spaghetti') return;
-    const next = seeds.map((s, i) => (locks[i] ? s : newSeed()));
+    const next = rerollSlots(mode, seeds, locks);
     setSeeds(next);
     setRolls((n) => n + 1);
     writeUrl(mode, next, locks);
@@ -161,7 +162,10 @@ export default function IdeaGenerator({ waitlistOpen = false }: { waitlistOpen?:
   }, [finished]);
 
   const nextPrompt = () => {
-    setPromptSeed(newSeed());
+    // The list is short, so never deal the prompt that is already showing.
+    let seed = newSeed();
+    for (let i = 0; i < 10 && dealPrompt(seed) === dealPrompt(promptSeed); i++) seed = newSeed();
+    setPromptSeed(seed);
     track('tool_generate', { tool: TOOL });
   };
 
@@ -195,7 +199,8 @@ export default function IdeaGenerator({ waitlistOpen = false }: { waitlistOpen?:
 
       {mode !== 'spaghetti' ? (
         <>
-          <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0">
+          {/* A twist is a whole phrase, so its two cards stack on a phone. */}
+          <ul class={`m-0 grid list-none gap-3 p-0 ${mode === 'twist' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'}`}>
             {slots.map((slot, i) => (
               <li class="sticker grid content-start gap-2 p-3 sm:p-4">
                 <span class="eyebrow">{slot.label}</span>

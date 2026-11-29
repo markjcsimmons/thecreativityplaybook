@@ -1,0 +1,401 @@
+{
+  "_readme": "Matched prompts about everyday objects, approved by Mark (2026-11-29). The Product Idea Generator pairs any of an object's users with any of its changes; the Random Idea Generator uses the changes in Spaghetti mode and the twists in Twist mode. Written for this site. Keep it making sense when adding: every user must suit every change of that object, and a change starts with its verb. Objects, verbs and users are words listed in idea-words.json.",
+  "objects": [
+    {
+      "object": "umbrella",
+      "users": [
+        "commuters",
+        "parents",
+        "students",
+        "teachers"
+      ],
+      "changes": [
+        {
+          "verb": "fold",
+          "text": "Fold an umbrella small enough to fit in a coat pocket"
+        },
+        {
+          "verb": "swap",
+          "text": "Swap the round top of an umbrella for a shape that copes with wind"
+        },
+        {
+          "verb": "combine",
+          "text": "Combine an umbrella with a light so you are seen on dark days"
+        },
+        {
+          "verb": "eliminate",
+          "text": "Eliminate the part of an umbrella that pokes people in the eye"
+        }
+      ],
+      "twists": [
+        "that two people can share",
+        "that never turns inside out",
+        "that you can use with no hands",
+        "that a small child can manage"
+      ]
+    },
+    {
+      "object": "bag",
+      "users": [
+        "students",
+        "parents",
+        "commuters",
+        "teachers"
+      ],
+      "changes": [
+        {
+          "verb": "split",
+          "text": "Split a bag into sections you can take out one at a time"
+        },
+        {
+          "verb": "reveal",
+          "text": "Reveal what is inside a bag without unpacking it"
+        },
+        {
+          "verb": "stretch",
+          "text": "Stretch a bag so it holds twice as much when needed"
+        },
+        {
+          "verb": "connect",
+          "text": "Connect a bag to your phone so you can't leave it behind"
+        }
+      ],
+      "twists": [
+        "that makes a heavy load feel light",
+        "that a thief can't open",
+        "that you never have to dig through",
+        "that charges your things"
+      ]
+    },
+    {
+      "object": "suitcase",
+      "users": [
+        "families",
+        "students",
+        "musicians",
+        "actors"
+      ],
+      "changes": [
+        {
+          "verb": "stack",
+          "text": "Stack a suitcase on others so several roll as one"
+        },
+        {
+          "verb": "shrink",
+          "text": "Shrink a suitcase as it empties"
+        },
+        {
+          "verb": "adapt",
+          "text": "Adapt a suitcase to work as a seat while you wait"
+        },
+        {
+          "verb": "reveal",
+          "text": "Reveal a suitcase's weight before you reach the airport"
+        }
+      ],
+      "twists": [
+        "that follows you through the airport",
+        "that unpacks itself",
+        "that fits any luggage rack",
+        "that nobody can confuse with theirs"
+      ]
+    },
+    {
+      "object": "chair",
+      "users": [
+        "students",
+        "writers",
+        "designers",
+        "employees"
+      ],
+      "changes": [
+        {
+          "verb": "rotate",
+          "text": "Rotate the seat of a chair to turn it into a standing perch"
+        },
+        {
+          "verb": "fold",
+          "text": "Fold a chair flat enough to hang on a wall"
+        },
+        {
+          "verb": "combine",
+          "text": "Combine a chair with a place to keep your things"
+        },
+        {
+          "verb": "adapt",
+          "text": "Adapt a chair so it reminds you to move"
+        }
+      ],
+      "twists": [
+        "that costs nothing to make",
+        "that two people can share",
+        "that stops you slouching",
+        "that stays dry out in the rain"
+      ]
+    },
+    {
+      "object": "desk",
+      "users": [
+        "students",
+        "writers",
+        "artists",
+        "employees"
+      ],
+      "changes": [
+        {
+          "verb": "fold",
+          "text": "Fold a desk away when the work is over"
+        },
+        {
+          "verb": "hide",
+          "text": "Hide every cable on a desk"
+        },
+        {
+          "verb": "stretch",
+          "text": "Stretch a desk when you need more room"
+        },
+        {
+          "verb": "swap",
+          "text": "Swap the flat top of a desk for one that tilts"
+        }
+      ],
+      "twists": [
+        "that tidies itself",
+        "that fits in a closet",
+        "that a left-handed person would love",
+        "that tells people you're busy"
+      ]
+    },
+    {
+      "object": "lamp",
+      "users": [
+        "students",
+        "writers",
+        "artists",
+        "designers"
+      ],
+      "changes": [
+        {
+          "verb": "connect",
+          "text": "Connect a lamp to a clock so the light says when to stop"
+        },
+        {
+          "verb": "shrink",
+          "text": "Shrink a lamp small enough to clip onto a book"
+        },
+        {
+          "verb": "eliminate",
+          "text": "Eliminate the cord from a lamp"
+        },
+        {
+          "verb": "adapt",
+          "text": "Adapt a lamp to copy daylight as the day goes by"
+        }
+      ],
+      "twists": [
+        "that needs no electricity",
+        "that wakes you up gently",
+        "that follows you from room to room",
+        "that a child can safely repair"
+      ]
+    },
+    {
+      "object": "cup",
+      "users": [
+        "commuters",
+        "teachers",
+        "drivers",
+        "designers"
+      ],
+      "changes": [
+        {
+          "verb": "fold",
+          "text": "Fold a cup flat to carry in a pocket"
+        },
+        {
+          "verb": "reveal",
+          "text": "Reveal how hot the drink in a cup is"
+        },
+        {
+          "verb": "eliminate",
+          "text": "Eliminate spills from a cup"
+        },
+        {
+          "verb": "stack",
+          "text": "Stack cups so a round of drinks can be carried in one hand"
+        }
+      ],
+      "twists": [
+        "that keeps a drink warm all morning",
+        "that never needs washing",
+        "that you can't knock over",
+        "that reminds you to drink more water"
+      ]
+    },
+    {
+      "object": "bed",
+      "users": [
+        "parents",
+        "musicians",
+        "chefs",
+        "farmers"
+      ],
+      "changes": [
+        {
+          "verb": "fold",
+          "text": "Fold a bed away to free up a room by day"
+        },
+        {
+          "verb": "hide",
+          "text": "Hide storage under a bed that you can reach without kneeling"
+        },
+        {
+          "verb": "split",
+          "text": "Split a bed so two sleepers can each set their own warmth"
+        },
+        {
+          "verb": "connect",
+          "text": "Connect a bed to the lights so they dim at sleep time"
+        }
+      ],
+      "twists": [
+        "that gets you out of it on time",
+        "that fits in the back of a car",
+        "that stays cool in summer",
+        "that makes itself"
+      ]
+    },
+    {
+      "object": "fridge",
+      "users": [
+        "families",
+        "students",
+        "parents",
+        "chefs"
+      ],
+      "changes": [
+        {
+          "verb": "reveal",
+          "text": "Reveal what is in a fridge without opening the door"
+        },
+        {
+          "verb": "rotate",
+          "text": "Rotate the shelves of a fridge so nothing gets lost at the back"
+        },
+        {
+          "verb": "split",
+          "text": "Split a fridge into a section for each person"
+        },
+        {
+          "verb": "connect",
+          "text": "Connect a fridge to a shopping list that updates itself"
+        }
+      ],
+      "twists": [
+        "that uses no electricity",
+        "that won't let food be forgotten",
+        "that a wheelchair user can reach all of",
+        "that tells you what to cook"
+      ]
+    },
+    {
+      "object": "bicycle",
+      "users": [
+        "commuters",
+        "students",
+        "parents",
+        "teachers"
+      ],
+      "changes": [
+        {
+          "verb": "hide",
+          "text": "Hide a lock inside the frame of a bicycle"
+        },
+        {
+          "verb": "fold",
+          "text": "Fold a bicycle small enough to take indoors"
+        },
+        {
+          "verb": "adapt",
+          "text": "Adapt a bicycle to charge your phone as you ride"
+        },
+        {
+          "verb": "eliminate",
+          "text": "Eliminate the greasy chain from a bicycle"
+        }
+      ],
+      "twists": [
+        "that nobody wants to steal",
+        "that keeps you dry in the rain",
+        "that three people can ride",
+        "that parks upright anywhere"
+      ]
+    },
+    {
+      "object": "shoe",
+      "users": [
+        "children",
+        "parents",
+        "teachers",
+        "commuters"
+      ],
+      "changes": [
+        {
+          "verb": "swap",
+          "text": "Swap the sole of a shoe when it wears out"
+        },
+        {
+          "verb": "eliminate",
+          "text": "Eliminate the laces from a shoe"
+        },
+        {
+          "verb": "reveal",
+          "text": "Reveal when a shoe is worn out"
+        },
+        {
+          "verb": "fold",
+          "text": "Fold a shoe flat for packing"
+        }
+      ],
+      "twists": [
+        "that lasts ten years",
+        "that you can put on without bending down",
+        "that dries overnight",
+        "that is made from food waste"
+      ]
+    },
+    {
+      "object": "hat",
+      "users": [
+        "farmers",
+        "drivers",
+        "players",
+        "fans"
+      ],
+      "changes": [
+        {
+          "verb": "combine",
+          "text": "Combine a hat with headphones"
+        },
+        {
+          "verb": "fold",
+          "text": "Fold a hat to fit in a back pocket"
+        },
+        {
+          "verb": "adapt",
+          "text": "Adapt a hat to keep your head cool"
+        },
+        {
+          "verb": "hide",
+          "text": "Hide a pocket inside a hat"
+        }
+      ],
+      "twists": [
+        "that charges your phone",
+        "that stays on in a strong wind",
+        "that changes with the weather",
+        "that helps you remember people's names"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
- "_readme": "Prompt words for the idea generators. Every word was picked from the text of the 2010 book or the 2025 V2 comp (Mark's direction, 2026-11-02), not invented. `npm run check` confirms each word still appears in source/ when that folder exists. Mark reviews. The lists are far shorter than the brief's 300 per list because the book does not contain that many concrete words; add more only with Mark's say-so. `mass` lists nouns that take no article (coffee, not a coffee). Constraints are phrases built on a word the book uses (`word`); eras are decades and the future.",
+ "_readme": "Prompt words for the idea generators. Every word was picked from the text of the 2010 book or the 2025 V2 comp (Mark's direction, 2026-11-02), not invented. `npm run check` confirms each word still appears in source/ when that folder exists. Mark reviews. The lists are far shorter than the brief's 300 per list because the book does not contain that many concrete words; add more only with Mark's say-so. `mass` lists nouns that take no article (coffee, not a coffee). `audiences` and `verbs` are the words object-ideas.json may use.",
  "objects": [
   "paperclip",
   "umbrella",
@@ -179,28 +179,6 @@
   "families",
   "managers"
  ],
- "materials": [
-  "paper",
-  "plastic",
-  "glass",
-  "steel",
-  "wood",
-  "rubber",
-  "cotton",
-  "wool",
-  "silk",
-  "brick",
-  "clay",
-  "ice",
-  "cardboard",
-  "fabric",
-  "string",
-  "gold",
-  "silver",
-  "paint",
-  "concrete",
-  "metal"
- ],
  "verbs": [
   "combine",
   "shrink",
@@ -220,55 +198,6 @@
   "stack",
   "fold",
   "freeze"
- ],
- "constraints": [
-  {
-   "text": "is free",
-   "word": "free"
-  },
-  {
-   "text": "costs nothing",
-   "word": "nothing"
-  },
-  {
-   "text": "is cheap",
-   "word": "cheap"
-  },
-  {
-   "text": "is tiny",
-   "word": "tiny"
-  },
-  {
-   "text": "is huge",
-   "word": "huge"
-  },
-  {
-   "text": "is giant",
-   "word": "giant"
-  },
-  {
-   "text": "is edible",
-   "word": "edible"
-  },
-  {
-   "text": "is transparent",
-   "word": "transparent"
-  },
-  {
-   "text": "is fast",
-   "word": "fast"
-  },
-  {
-   "text": "takes ten minutes",
-   "word": "ten minutes"
-  }
- ],
- "eras": [
-  "the 1920s",
-  "the 1960s",
-  "the 1970s",
-  "the 1980s",
-  "the future"
  ],
  "mass": [
   "coffee",

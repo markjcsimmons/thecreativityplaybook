@@ -13,7 +13,7 @@ import { join, relative } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { BANNED_PHRASES } from '../src/lib/banned-phrases';
 import { loadKeywordMap, normalizePath } from '../src/lib/keyword-map';
-import { autDataSchema, businessWordsSchema, creativityStylesSchema, ideaSetsSchema, ideaWordsSchema, linksSchema, pageSchema, puzzleSchema, quoteSchema, type PageData } from '../src/lib/schemas';
+import { autDataSchema, businessWordsSchema, creativityStylesSchema, ideaSetsSchema, ideaWordsSchema, linksSchema, objectIdeasSchema, pageSchema, puzzleSchema, quoteSchema, type PageData } from '../src/lib/schemas';
 import { z } from 'astro/zod';
 
 const root = process.cwd();
@@ -214,6 +214,26 @@ for (const [file, schema] of [['aut-categories.json', autDataSchema], ['creativi
   }
 }
 
+// Everyday-object prompts: shape, and objects, users and verbs must be known words.
+{
+  const file = 'src/data/object-ideas.json';
+  const parsed = objectIdeasSchema.safeParse(JSON.parse(readFileSync(join(root, file), 'utf8')));
+  if (!parsed.success) for (const i of parsed.error.issues) err(file, `[${i.path.join('.')}] ${i.message}`);
+  else {
+    const w = JSON.parse(readFileSync(join(root, 'src/data/idea-words.json'), 'utf8')) as { objects: string[]; audiences: string[]; verbs: string[] };
+    const names = parsed.data.objects.map((o) => o.object);
+    for (const o of new Set(names.filter((x, i) => names.indexOf(x) !== i))) err(file, `object "${o}" appears twice`);
+    for (const o of parsed.data.objects) {
+      if (!w.objects.includes(o.object)) err(file, `object "${o.object}" is not in idea-words.json`);
+      for (const u of o.users) if (!w.audiences.includes(u)) err(file, `${o.object}: user "${u}" is not in idea-words.json`);
+      for (const c of o.changes) {
+        if (!w.verbs.includes(c.verb)) err(file, `${o.object}: verb "${c.verb}" is not in idea-words.json`);
+        if (!c.text.toLowerCase().startsWith(`${c.verb} `) && !c.text.toLowerCase().startsWith(`${c.verb}s `)) err(file, `${o.object}: "${c.text}" does not start with "${c.verb}"`);
+      }
+    }
+  }
+}
+
 // Idea generator vocabulary: shape, duplicates, and (when source/ exists) provenance.
 {
   const file = 'src/data/idea-words.json';
@@ -225,7 +245,7 @@ for (const [file, schema] of [['aut-categories.json', autDataSchema], ['creativi
       const w = parsed.data;
       const lists: [string, string[]][] = [
         ['objects', w.objects], ['places', w.places], ['technologies', w.technologies], ['industries', w.industries],
-        ['audiences', w.audiences], ['materials', w.materials], ['verbs', w.verbs], ['eras', w.eras],
+        ['audiences', w.audiences], ['verbs', w.verbs],
       ];
       for (const [name, list] of lists) {
         const dupes = list.filter((x, i) => list.indexOf(x) !== i);
@@ -241,7 +261,6 @@ for (const [file, schema] of [['aut-categories.json', autDataSchema], ['creativi
           return new RegExp(`\\b${base}(s|es|ed|ing)?\\b`).test(book) || (base.endsWith('y') && new RegExp(`\\b${base.slice(0, -1)}ies\\b`).test(book));
         };
         for (const [name, list] of lists) for (const x of list) if (!inBook(x)) warn(file, `${name}: "${x}" was not found in the book text`);
-        for (const c of w.constraints) if (!inBook(c.word)) warn(file, `constraints: "${c.word}" was not found in the book text`);
       }
     }
   }
