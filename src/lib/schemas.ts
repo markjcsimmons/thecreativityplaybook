@@ -100,6 +100,8 @@ export const puzzleSchema = z.object({
   techniqueSlug: z.string().min(1),
   difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   original: z.literal(true),
+  /** Listed on the puzzles page with its answer. The rest are dealt one at a time (src/lib/puzzle-desk.ts). */
+  public: z.boolean().optional(),
 });
 export type Puzzle = z.infer<typeof puzzleSchema>;
 
@@ -137,22 +139,35 @@ export const ideaWordsSchema = z.object({
 export type IdeaWords = z.infer<typeof ideaWordsSchema>;
 
 /**
- * src/data/business-words.json: words for the Business Idea Generator. Same rule as
- * idea-words.json (every word comes from the book). The tags only drive the filters.
+ * src/data/business-words.json: mechanisms and business models for the Business Idea Generator.
+ * Same rule as idea-words.json (every word comes from the book). The tags only drive the filters.
  */
 export const businessWordsSchema = z.object({
   _readme: z.string(),
-  problems: wordList,
-  audiences: wordList,
   models: z
     .array(z.object({ text: z.string().min(1), budget: z.enum(['any', 'shoestring', 'funded']), team: z.enum(['any', 'solo', 'team']) }))
     .min(1),
   mechanisms: z.array(z.object({ text: z.string().min(1), channel: z.enum(['online', 'offline', 'both']) })).min(1),
-  mass: wordList,
-  /** One short line per problem and per model, shown under the word on the card. */
-  hints: z.object({ problems: z.record(z.string(), z.string().min(1)), models: z.record(z.string(), z.string().min(1)) }),
+  /** One short line per model, shown under the word on the card. */
+  hints: z.object({ models: z.record(z.string(), z.string().min(1)) }),
 });
 export type BusinessWords = z.infer<typeof businessWordsSchema>;
+
+/** src/data/idea-sets.json: the Business Idea Generator's matched problems, audiences and solutions. */
+export const ideaSetsSchema = z.object({
+  _readme: z.string(),
+  sets: z
+    .array(
+      z.object({
+        problem: z.string().min(1),
+        hint: z.string().min(1),
+        who: z.string().min(1),
+        audiences: z.array(z.string().min(1)).min(1),
+        solutions: z.array(z.object({ mechanism: z.string().min(1), text: z.string().min(1), models: z.array(z.string().min(1)).min(1) })).min(1),
+      }),
+    )
+    .min(1),
+});
 
 /** src/data/aut-categories.json and creativity-styles.json: scoring data for the Creativity Test (BRIEF §8.4). */
 export const autDataSchema = z.object({

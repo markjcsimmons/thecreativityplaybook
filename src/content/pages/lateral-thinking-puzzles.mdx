@@ -1,9 +1,9 @@
 ---
 path: /lateral-thinking/puzzles/
 title: "Lateral Thinking Puzzles With Hints and Answers"
-description: "Thirty original lateral thinking puzzles with hints and answers. Try one a day, open the hints one at a time, and see which assumption you missed."
+description: "A new lateral thinking puzzle every day, plus ten more with hints and answers. Open the hints one at a time and see which assumption you missed."
 h1: Lateral Thinking Puzzles
-intro: "Thirty original lateral thinking puzzles, each with hints and an answer you can reveal when you are ready. Every one was written for this site."
+intro: "A new lateral thinking puzzle every day, one more at the level you pick, and ten below with hints and answers. Every one was written for this site."
 primaryKeyword: lateral thinking puzzles
 secondaryKeywords:
   - lateral thinking riddles
@@ -20,12 +20,19 @@ serpNotes: "Not yet checked against the current top results. Puzzles are our own
 status: published
 reviewedBy: Mark
 author: team
-updated: 2026-11-05
+updated: 2026-11-29
 ---
 
 import PuzzleList from '../../components/PuzzleList.astro';
+import WhenSignup from '../../components/WhenSignup.astro';
+import PuzzleDesk from '../../islands/PuzzleDesk/index.tsx';
+import book from '../../data/book.json';
+
+<PuzzleDesk client:load signupOpen={book.puzzleSignupOpen} />
 
 A lateral thinking puzzle describes a strange situation and asks you to explain it, or to solve a problem in an unexpected way. They are hard when you follow the obvious reading and easy when you drop an assumption you did not know you had. If you want the idea behind them, start with [lateral thinking](/lateral-thinking/).
+
+## Ten puzzles with answers
 
 <PuzzleList />
 
@@ -42,6 +49,14 @@ A lateral thinking puzzle describes a strange situation and asks you to explain 
 
 **Is there only one answer?** Some puzzles have one intended answer. The "open challenge" style ones, where the question is how you would fix something, say "one good answer", and others can work. If you found a better one, you did the job.
 
-**How is the puzzle of the day chosen?** The page picks one from the list each calendar day, in your browser. There is no account and nothing is stored.
+**How is the puzzle of the day chosen?** Your browser picks one each calendar day. It also remembers which puzzles you have been shown, so the extra one you pick is new to you. That record stays on your device.
 
-**Can I share a puzzle?** Yes. Each puzzle has an address you can link to, for example `/lateral-thinking/puzzles/#p-dry-swimmer`. Please link to the page instead of copying the list.
+**Can I get more puzzles?** Everyone can pick one extra puzzle a day: easy, medium or hard.
+
+<WhenSignup>
+
+Subscribe with your email and you can keep picking until you have seen them all.
+
+</WhenSignup>
+
+**Can I share a puzzle?** Yes. Each of the ten listed puzzles has an address you can link to, for example `/lateral-thinking/puzzles/#p-dry-swimmer`. Please link to the page instead of copying the list.

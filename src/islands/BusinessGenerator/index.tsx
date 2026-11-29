@@ -1,5 +1,5 @@
 import SlotTool, { type SlotToolConfig } from '../shared/SlotTool';
-import { PRESETS, SEED_COUNT, WORKED_EXAMPLE, rollPitch, type Filters } from '../../lib/business-ideas';
+import { PRESETS, SEED_COUNT, WORKED_EXAMPLE, rerollSeeds, rollPitch, type Filters } from '../../lib/business-ideas';
 
 const config: SlotToolConfig = {
   tool: 'business-idea-generator',
@@ -15,9 +15,10 @@ const config: SlotToolConfig = {
   extraLabel: 'Scavenger prompt',
   composePitch: false,
   example: WORKED_EXAMPLE,
+  reroll: (seeds, locks, options) => rerollSeeds(seeds, locks, options as unknown as Filters),
   build: (seeds, options) => {
     const pitch = rollPitch(seeds, options as unknown as Filters);
-    return { slots: pitch.slots, text: pitch.text, extra: pitch.prompt };
+    return { slots: pitch.slots, text: pitch.text, summary: pitch.text, extra: pitch.prompt };
   },
 };
 

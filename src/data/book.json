@@ -19,5 +19,6 @@
     "amazon": { "us": null, "uk": null, "ca": null, "au": null }
   },
   "waitlistOpen": false,
+  "puzzleSignupOpen": false,
   "waitlistMagnet": "launch-alert"
 }

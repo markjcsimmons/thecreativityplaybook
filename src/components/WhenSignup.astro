@@ -1,0 +1,14 @@
+---
+import book from '../data/book.json';
+
+/**
+ * Shows its content only while the puzzle sign-up is switched on (or, with `open={false}`, only
+ * while it is off), so the privacy page and the puzzles page never describe the wrong state.
+ */
+interface Props {
+  open?: boolean;
+}
+const { open = true } = Astro.props;
+---
+
+{book.puzzleSignupOpen === open && <slot />}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import data from '../../data/workout-prompts.json';
 import { track } from '../../lib/analytics';
-import { QUESTION, rollSlots, sentence } from '../../lib/idea-words';
 import { clock } from '../../lib/tool-client';
 import SaveToNotebook from '../shared/SaveToNotebook';
 import { useCountdown } from '../shared/useCountdown';
@@ -8,13 +8,10 @@ import { useCountdown } from '../shared/useCountdown';
 const SECONDS = 120;
 const TOOL = 'daily-workout';
 
-/** One prompt per local calendar day, from the Random Idea Generator's word lists. */
-function promptFor(day: number) {
-  const mode = day % 2 === 0 ? ('connect' as const) : ('twist' as const);
-  return { text: sentence(mode, rollSlots(mode, [`day${day}a`, `day${day}b`])), question: QUESTION[mode] };
-}
+/** One prompt per local calendar day, from the approved list, in order and then round again. */
+const promptFor = (day: number) => data.prompts[day % data.prompts.length]!;
 
-const NO_SCRIPT = `<p><strong>The daily prompt needs JavaScript.</strong> For example: ${promptFor(0).text} ${promptFor(0).question}</p>`;
+const NO_SCRIPT = `<p><strong>The daily prompt needs JavaScript.</strong> For example: ${promptFor(0)}</p>`;
 
 const today = () => {
   const now = new Date();
@@ -23,7 +20,7 @@ const today = () => {
 
 export default function DailyWorkout() {
   // Null until the browser knows today's date: the static page cannot.
-  const [prompt, setPrompt] = useState<ReturnType<typeof promptFor> | null>(null);
+  const [prompt, setPrompt] = useState<string | null>(null);
   const [ideas, setIdeas] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
   const [announce, setAnnounce] = useState('');
@@ -65,8 +62,7 @@ export default function DailyWorkout() {
         <noscript dangerouslySetInnerHTML={{ __html: NO_SCRIPT }} />
         {prompt && (
           <>
-            <p class="m-0 font-slab text-2xl font-bold leading-snug">{prompt.text}</p>
-            <p class="m-0">{prompt.question}</p>
+            <p class="m-0 font-slab text-2xl font-bold leading-snug">{prompt}</p>
             <div class="flex flex-wrap items-center gap-3">
               {started ? (
                 <p class="m-0 font-display text-4xl leading-none" role="timer">
@@ -95,7 +91,7 @@ export default function DailyWorkout() {
                   ))}
                 </ol>
                 <div class="flex flex-wrap gap-3">
-                  <SaveToNotebook source={TOOL} items={ideas.map((text) => ({ text, note: `Daily workout prompt: ${prompt.text}` }))} />
+                  <SaveToNotebook source={TOOL} items={ideas.map((text) => ({ text, note: `Daily workout prompt: ${prompt}` }))} />
                 </div>
               </>
             )}

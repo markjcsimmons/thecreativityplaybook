@@ -13,7 +13,7 @@ import { join, relative } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 import { BANNED_PHRASES } from '../src/lib/banned-phrases';
 import { loadKeywordMap, normalizePath } from '../src/lib/keyword-map';
-import { autDataSchema, businessWordsSchema, creativityStylesSchema, ideaWordsSchema, linksSchema, pageSchema, puzzleSchema, quoteSchema, type PageData } from '../src/lib/schemas';
+import { autDataSchema, businessWordsSchema, creativityStylesSchema, ideaSetsSchema, ideaWordsSchema, linksSchema, pageSchema, puzzleSchema, quoteSchema, type PageData } from '../src/lib/schemas';
 import { z } from 'astro/zod';
 
 const root = process.cwd();
@@ -169,13 +169,13 @@ for (const [file, schema] of [['aut-categories.json', autDataSchema], ['creativi
     if (!parsed.success) for (const i of parsed.error.issues) err(file, `[${i.path.join('.')}] ${i.message}`);
     else {
       const w = parsed.data;
-      const lists: [string, string[]][] = [['problems', w.problems], ['audiences', w.audiences], ['models', w.models.map((m) => m.text)], ['mechanisms', w.mechanisms.map((m) => m.text)]];
+      const lists: [string, string[]][] = [['models', w.models.map((m) => m.text)], ['mechanisms', w.mechanisms.map((m) => m.text)]];
       for (const [name, list] of lists) {
         const dupes = list.filter((x, i) => list.indexOf(x) !== i);
         if (dupes.length) err(file, `${name} has duplicates: ${[...new Set(dupes)].join(', ')}`);
       }
-      // Every problem and model needs its one-line hint, and no hint may be left over.
-      for (const [name, list] of [['problems', w.problems], ['models', w.models.map((m) => m.text)]] as const) {
+      // Every model needs its one-line hint, and no hint may be left over.
+      for (const [name, list] of [['models', w.models.map((m) => m.text)]] as const) {
         const hints = Object.keys(w.hints[name]);
         const missing = list.filter((x) => !hints.includes(x));
         const extra = hints.filter((x) => !list.includes(x));
@@ -192,6 +192,25 @@ for (const [file, schema] of [['aut-categories.json', autDataSchema], ['creativi
         for (const [name, list] of lists) for (const x of list) if (!inBook(x)) warn(file, `${name}: "${x}" was not found in the book text`);
       }
     }
+  }
+}
+
+// Business Idea Generator matched sets: shape, and every mechanism and model must be a known one.
+{
+  const file = 'src/data/idea-sets.json';
+  const parsed = ideaSetsSchema.safeParse(JSON.parse(readFileSync(join(root, file), 'utf8')));
+  if (!parsed.success) for (const i of parsed.error.issues) err(file, `[${i.path.join('.')}] ${i.message}`);
+  else {
+    const w = JSON.parse(readFileSync(join(root, 'src/data/business-words.json'), 'utf8')) as { mechanisms: { text: string }[]; models: { text: string }[] };
+    const mechanisms = new Set(w.mechanisms.map((m) => m.text));
+    const models = new Set(w.models.map((m) => m.text));
+    const problems = parsed.data.sets.map((s) => s.problem);
+    for (const p of new Set(problems.filter((x, i) => problems.indexOf(x) !== i))) err(file, `problem "${p}" appears twice`);
+    for (const set of parsed.data.sets)
+      for (const s of set.solutions) {
+        if (!mechanisms.has(s.mechanism)) err(file, `${set.problem}: mechanism "${s.mechanism}" is not in business-words.json`);
+        for (const m of s.models) if (!models.has(m)) err(file, `${set.problem}: model "${m}" is not in business-words.json`);
+      }
   }
 }
 

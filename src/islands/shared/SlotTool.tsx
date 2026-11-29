@@ -12,7 +12,8 @@ import WorkedExampleView, { type WorkedExample } from './WorkedExample';
  * With `composePitch: false` the tool deals only the parts. It starts blank, shows no
  * sentence of its own, and the user writes the pitch (Save, Copy and Export use their text).
  */
-export type Built = { slots: { label: string; value: string; hint?: string }[]; text: string; extra?: string };
+/** `summary` is how a parts-only result is read out, when the card words alone do not say enough. */
+export type Built = { slots: { label: string; value: string; hint?: string }[]; text: string; extra?: string; summary?: string };
 export type OptionGroup = { key: string; label: string; choices: { value: string; label: string }[] };
 export type Mode = { value: string; label: string; set: Record<string, string> };
 export type SlotToolConfig = {
@@ -22,6 +23,8 @@ export type SlotToolConfig = {
   defaultSeeds: string[];
   question: string;
   build: (seeds: string[], options: Record<string, string>) => Built;
+  /** For parts that depend on each other: the seeds for the next roll, keeping the locked cards as they are. */
+  reroll?: (seeds: string[], locks: boolean[], options: Record<string, string>) => string[];
   /** Quick presets that set several options at once; the URL key is `mode`. */
   modes?: Mode[];
   groups?: OptionGroup[];
@@ -87,7 +90,7 @@ export default function SlotTool({ config }: { config: SlotToolConfig }) {
   const built = build(seeds, options);
   const result = composePitch ? built.text : draft.trim();
   const partsText = (b: Built) => b.slots.map((x) => `${x.label}: ${x.value}.`).join(' ');
-  const describe = (b: Built) => (composePitch ? b.text : partsText(b));
+  const describe = (b: Built) => (composePitch ? b.text : (b.summary ?? partsText(b)));
 
   const chooseMode = (m: Mode) => {
     const next = { ...options, ...m.set, mode: m.value };
@@ -104,7 +107,7 @@ export default function SlotTool({ config }: { config: SlotToolConfig }) {
   };
 
   const roll = () => {
-    const next = seeds.map((s, i) => (i < slotCount && locks[i] ? s : newSeed()));
+    const next = config.reroll ? config.reroll(seeds, locks, options) : seeds.map((s, i) => (i < slotCount && locks[i] ? s : newSeed()));
     if (extraLabel) next[slotCount] = seeds[slotCount]!;
     setSeeds(next);
     setStarted(true);

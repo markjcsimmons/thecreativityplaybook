@@ -14,10 +14,14 @@ export const MODES: Mode[] = ['connect', 'twist', 'spaghetti'];
 
 const MASS = new Set(words.mass);
 
-/** "a library", "an umbrella", "coffee" (mass nouns take no article). */
+/** "an umbrella", but "a university": "uni" starts with a "y" sound. */
+export const indefinite = (noun: string): string => (/^(?!uni)[aeiou]/i.test(noun) ? `an ${noun}` : `a ${noun}`);
+
+/** "a library", "the internet", "coffee" (mass nouns take no article). */
 export function withArticle(noun: string): string {
+  if (noun === 'internet') return 'the internet';
   if (MASS.has(noun) || noun.startsWith('the ')) return noun;
-  return /^[aeiou]/i.test(noun) ? `an ${noun}` : `a ${noun}`;
+  return indefinite(noun);
 }
 
 const industry = (x: string) => `the ${x} industry`;

@@ -11,7 +11,8 @@
   "thinkingMove": "Spot the assumption you did not know you were making: here, that a swimming pool has water in it.",
   "techniqueSlug": "challenge-assumptions",
   "difficulty": 1,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "silent-show",
@@ -25,7 +26,8 @@
   "thinkingMove": "Separate what a thing really needs (a story, told well) from what you assumed it needs (sound).",
   "techniqueSlug": "challenge-assumptions",
   "difficulty": 1,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "early-bird",
@@ -67,7 +69,8 @@
   "thinkingMove": "Before you call something broken, check what normal means in that situation.",
   "techniqueSlug": "challenge-assumptions",
   "difficulty": 1,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "heavy-balloon",
@@ -137,7 +140,8 @@
   "thinkingMove": "Start from the person, not the tool. What does this guest notice?",
   "techniqueSlug": "perspective-taking",
   "difficulty": 2,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "high-shelf",
@@ -151,7 +155,8 @@
   "thinkingMove": "Look at what you already have and ask what else it could be. The problem often contains the answer.",
   "techniqueSlug": "random-connections",
   "difficulty": 2,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "standing-meeting",
@@ -179,7 +184,8 @@
   "thinkingMove": "When the content does not explain the pattern, look at the form.",
   "techniqueSlug": "reframing",
   "difficulty": 2,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "queue-feel",
@@ -291,7 +297,8 @@
   "thinkingMove": "Break a big job into small parts and share it. The whole can be more than any one part.",
   "techniqueSlug": "random-connections",
   "difficulty": 2,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "piano-move",
@@ -319,7 +326,8 @@
   "thinkingMove": "Change where you stand. A fact can be true in one place and false in another.",
   "techniqueSlug": "challenge-assumptions",
   "difficulty": 3,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "silent-letters",
@@ -333,7 +341,8 @@
   "thinkingMove": "The pattern may not be in what you are looking at. Try a different sense.",
   "techniqueSlug": "reframing",
   "difficulty": 3,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "rainy-launch",
@@ -361,7 +370,8 @@
   "thinkingMove": "Design the rule, not the individual choice. A system can be fairer than a judgment.",
   "techniqueSlug": "perspective-taking",
   "difficulty": 3,
-  "original": true
+  "original": true,
+  "public": true
  },
  {
   "id": "crowded-lift",

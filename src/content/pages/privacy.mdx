@@ -11,20 +11,44 @@ bookChapter: All
 status: published
 reviewedBy: Mark
 author: team
-updated: 2026-11-18
+updated: 2026-11-29
 ---
+
+import WhenSignup from '../../components/WhenSignup.astro';
 
 This is a plain-language description of what thecreativityplaybook.com does with your information today. It is a draft for the authors to check, and it will change before we add anything new that collects data.
 
 ## What we collect
 
+<WhenSignup open={false}>
+
 We don't collect any personal information ourselves. There is no sign-up, no login and no contact form on the site at the moment. Our hosting provider keeps routine server logs, described below.
+
+</WhenSignup>
+
+<WhenSignup>
+
+The only personal information we collect is the email address you give us if you subscribe to get more puzzles. There is no account, password or contact form. Our hosting provider keeps routine server logs, described below.
+
+## Email sign-up
+
+When you subscribe, your email address and the page you signed up from are sent to MailerLite, which keeps the list and sends our emails for us. We use your address to confirm your subscription and to tell you when the book comes out. You can leave at any time with the link in any email, or by writing to us, and you can ask us to delete your address. See [MailerLite's privacy policy](https://www.mailerlite.com/legal/privacy-policy) for how it handles that data.
+
+</WhenSignup>
 
 ## What stays in your browser
 
 The Idea Notebook keeps the ideas you choose to save. The generators and games have save buttons that put ideas there, and nothing is saved until you press one. The notebook lives in your browser's local storage on your own device. It is never sent to us, and you can delete any idea, or the whole notebook, on the notebook page, or clear the site's data in your browser settings.
 
 When you send ideas from the notebook to a game, the notebook leaves a short note in the same storage saying which ideas to load. The game deletes it as soon as it has read it, and it expires after ten minutes if no game does.
+
+The puzzles page keeps a record there of which puzzles you have been shown and the extra puzzle you picked today, so that it can offer you new ones.
+
+<WhenSignup>
+
+After you subscribe, it also notes in that storage that you have, which is how the page knows to offer more puzzles. Your email address is not stored in your browser by us.
+
+</WhenSignup>
 
 The same storage holds one small note that you have already seen the typing effect on the About page, so it does not play again on your next visit.
 
@@ -40,12 +64,16 @@ We use Vercel Web Analytics to count visits. It reports page views, where visito
 
 The site is hosted on Vercel. Like any web host, Vercel's servers process basic technical information, such as your IP address and the pages you request, to deliver the pages and keep the service secure. See [Vercel's privacy policy](https://vercel.com/legal/privacy-policy) for how it handles that data.
 
+<WhenSignup open={false}>
+
 ## Before we change any of this
 
 We plan to offer a launch-day email alert for the book. Before it goes live, we will update this page to say exactly what is collected, why, who handles it, and how to opt out. Email sign-up will use a confirmation step, and you will be able to unsubscribe at any time.
+
+</WhenSignup>
 
 ## Contact
 
 Questions about this policy: [info@thecreativityplaybook.com](mailto:info@thecreativityplaybook.com)
 
-Last updated: November 18, 2026.
+Last updated: November 29, 2026.

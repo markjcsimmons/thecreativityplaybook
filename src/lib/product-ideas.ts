@@ -1,4 +1,5 @@
 import words from '../data/idea-words.json';
+import { indefinite } from './idea-words';
 import { pick, rngFromSeed } from './prng';
 
 /**
@@ -10,7 +11,7 @@ export const SLOT_LABELS = ['Object', 'Verb', 'User'];
 export const SEED_COUNT = 3;
 
 const MASS = new Set(words.mass);
-const withArticle = (noun: string) => (MASS.has(noun) ? noun : /^[aeiou]/i.test(noun) ? `an ${noun}` : `a ${noun}`);
+const withArticle = (noun: string) => (MASS.has(noun) ? noun : indefinite(noun));
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const draw = (seed: string, key: string, pool: readonly string[]): string => pick(rngFromSeed(`${seed}:${key}`), pool);
 

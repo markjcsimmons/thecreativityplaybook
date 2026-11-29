@@ -1,0 +1,617 @@
+{
+  "_readme": "Matched ideas for the Business Idea Generator, approved problem by problem by Mark (2026-11-29; record in docs/idea-sets.md). Within one problem every audience can be paired with every solution, and each solution only with its own business models, so every roll makes sense. Keep that true when adding: if an audience does not fit one of the solutions, leave it out. The solutions are written for this site. mechanism and models must be words listed in business-words.json, which holds the filter tags.",
+  "sets": [
+    {
+      "problem": "parking",
+      "hint": "Finding somewhere to park",
+      "who": "can't find anywhere to park",
+      "audiences": [
+        "drivers",
+        "commuters",
+        "families",
+        "employees"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that shows free spaces nearby",
+          "models": [
+            "subscription",
+            "platform"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website where people rent out empty driveways",
+          "models": [
+            "marketplace"
+          ]
+        },
+        {
+          "mechanism": "map",
+          "text": "a printed map of free parking a short walk from busy places",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        },
+        {
+          "mechanism": "card",
+          "text": "a card that lets you use school or church lots when they are empty",
+          "models": [
+            "club",
+            "subscription"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "cooking",
+      "hint": "Deciding what to cook and getting it done",
+      "who": "struggle to get dinner cooked",
+      "audiences": [
+        "parents",
+        "students",
+        "employees",
+        "families"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that suggests dinners from what is already in your fridge",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit with measured ingredients for a 20-minute meal",
+          "models": [
+            "subscription",
+            "shop"
+          ]
+        },
+        {
+          "mechanism": "video",
+          "text": "short videos that teach five cheap meals",
+          "models": [
+            "course",
+            "tutorial"
+          ]
+        },
+        {
+          "mechanism": "card",
+          "text": "a box of recipe cards that plans a week and its shopping list",
+          "models": [
+            "shop",
+            "stall",
+            "subscription"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "meetings",
+      "hint": "Too many meetings that go nowhere",
+      "who": "are stuck in meetings that go nowhere",
+      "audiences": [
+        "managers",
+        "employees",
+        "teams",
+        "designers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that shows what a meeting is costing as it runs",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "software",
+          "text": "software that will not book a meeting until it has a goal",
+          "models": [
+            "subscription",
+            "platform"
+          ]
+        },
+        {
+          "mechanism": "game",
+          "text": "a card game that gives everyone a role and a time limit",
+          "models": [
+            "shop",
+            "workshop"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website where teams replace status meetings with short written updates",
+          "models": [
+            "subscription",
+            "service"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "food waste",
+      "hint": "Good food bought and then thrown away",
+      "who": "throw good food away",
+      "audiences": [
+        "families",
+        "students",
+        "chefs"
+      ],
+      "solutions": [
+        {
+          "mechanism": "website",
+          "text": "a website that sells surplus food cheaply to people nearby",
+          "models": [
+            "marketplace",
+            "charity"
+          ]
+        },
+        {
+          "mechanism": "app",
+          "text": "an app that warns you before food goes off",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit for pickling and freezing what would be thrown out",
+          "models": [
+            "shop",
+            "stall",
+            "class"
+          ]
+        },
+        {
+          "mechanism": "app",
+          "text": "an app that sends a volunteer to take leftovers to people who need them",
+          "models": [
+            "charity"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "stress",
+      "hint": "Feeling overloaded and unable to switch off",
+      "who": "feel overloaded and can't switch off",
+      "audiences": [
+        "students",
+        "parents",
+        "teachers",
+        "managers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that guides three-minute breathing breaks",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "podcast",
+          "text": "a podcast of ten-minute sessions for switching off",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "notebook",
+          "text": "a notebook that guides five minutes of emptying your head each evening",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        },
+        {
+          "mechanism": "text message",
+          "text": "a text message that reminds you to stop for a short break",
+          "models": [
+            "subscription",
+            "service"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "commuting",
+      "hint": "A daily trip that is long, dull or expensive",
+      "who": "have a long, dull or expensive trip every day",
+      "audiences": [
+        "commuters",
+        "employees",
+        "students",
+        "teachers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that matches people making the same trip",
+          "models": [
+            "platform",
+            "marketplace"
+          ]
+        },
+        {
+          "mechanism": "podcast",
+          "text": "a podcast of lessons timed to the length of your journey",
+          "models": [
+            "subscription",
+            "course"
+          ]
+        },
+        {
+          "mechanism": "bag",
+          "text": "a bag that carries a laptop and work clothes on a bike",
+          "models": [
+            "shop",
+            "brand"
+          ]
+        },
+        {
+          "mechanism": "map",
+          "text": "a map of the calmest walking and cycling routes",
+          "models": [
+            "shop",
+            "subscription"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "traffic",
+      "hint": "Too many cars, so journeys crawl",
+      "who": "are held up by traffic",
+      "audiences": [
+        "commuters",
+        "drivers",
+        "employees",
+        "parents"
+      ],
+      "solutions": [
+        {
+          "mechanism": "card",
+          "text": "a card for free bus rides, paid for by sponsors",
+          "models": [
+            "charity"
+          ]
+        },
+        {
+          "mechanism": "app",
+          "text": "an app that tells you the quickest time to set off",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website that helps employers plan work-from-home days",
+          "models": [
+            "service",
+            "consultancy"
+          ]
+        },
+        {
+          "mechanism": "game",
+          "text": "a game that rewards people for going without the car",
+          "models": [
+            "club",
+            "event"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "distraction",
+      "hint": "Finding it hard to concentrate",
+      "who": "can't concentrate",
+      "audiences": [
+        "students",
+        "writers",
+        "designers",
+        "employees"
+      ],
+      "solutions": [
+        {
+          "mechanism": "software",
+          "text": "software that blocks distracting sites while you work",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "music",
+          "text": "music made for concentrating",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "card",
+          "text": "a desk card that shows when you should not be interrupted",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit that turns a corner into a place to work",
+          "models": [
+            "shop",
+            "workshop"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "money",
+      "hint": "Money running out before the month does",
+      "who": "run short of money",
+      "audiences": [
+        "students",
+        "parents",
+        "musicians",
+        "artists"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that splits your money into weekly pots",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website where people trade skills instead of paying",
+          "models": [
+            "club",
+            "marketplace"
+          ]
+        },
+        {
+          "mechanism": "book",
+          "text": "a book of practical ways to spend less",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        },
+        {
+          "mechanism": "game",
+          "text": "a board game that teaches how to make money last",
+          "models": [
+            "shop",
+            "workshop"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "email",
+      "hint": "An inbox that never empties",
+      "who": "are buried in email",
+      "audiences": [
+        "managers",
+        "employees",
+        "teachers",
+        "designers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "software",
+          "text": "software that delivers email in two batches a day",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "video",
+          "text": "short videos on clearing an inbox and keeping it empty",
+          "models": [
+            "course",
+            "tutorial"
+          ]
+        },
+        {
+          "mechanism": "software",
+          "text": "software that drafts short replies for you to check",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "poster",
+          "text": "a poster of agreed email rules for a team",
+          "models": [
+            "workshop",
+            "consultancy"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "forgetting",
+      "hint": "Forgetting things that matter",
+      "who": "forget things that matter",
+      "audiences": [
+        "parents",
+        "students",
+        "employees",
+        "managers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that reminds you when you reach the right place",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "text message",
+          "text": "a text message the evening before with what to take tomorrow",
+          "models": [
+            "subscription",
+            "service"
+          ]
+        },
+        {
+          "mechanism": "notebook",
+          "text": "a notebook with one page and one short list per day",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit of hooks and labels so things wait by the door",
+          "models": [
+            "shop",
+            "stall"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "noise",
+      "hint": "Too much noise to think or sleep",
+      "who": "need some quiet",
+      "audiences": [
+        "students",
+        "parents",
+        "writers",
+        "teachers"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that plays gentle sound to cover noise",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website for booking a quiet room by the hour",
+          "models": [
+            "marketplace",
+            "platform"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit of soft panels that makes a room quieter",
+          "models": [
+            "shop",
+            "service"
+          ]
+        },
+        {
+          "mechanism": "gadget",
+          "text": "a small gadget that cuts the noise around you",
+          "models": [
+            "shop",
+            "brand"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "shopping",
+      "hint": "Shopping that takes too long and is a chore to carry",
+      "who": "find shopping slow and heavy going",
+      "audiences": [
+        "parents",
+        "families",
+        "students",
+        "employees"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that sorts your list in the order of the store's aisles",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website where neighbors share one delivery",
+          "models": [
+            "service",
+            "platform"
+          ]
+        },
+        {
+          "mechanism": "bag",
+          "text": "a bag that rolls or straps on to carry heavy shopping",
+          "models": [
+            "shop",
+            "brand"
+          ]
+        },
+        {
+          "mechanism": "box",
+          "text": "a box of everyday basics delivered each week",
+          "models": [
+            "subscription"
+          ]
+        }
+      ]
+    },
+    {
+      "problem": "energy bills",
+      "hint": "Bills that are too high",
+      "who": "face high energy bills",
+      "audiences": [
+        "families",
+        "parents",
+        "students",
+        "artists"
+      ],
+      "solutions": [
+        {
+          "mechanism": "app",
+          "text": "an app that shows which appliances cost the most",
+          "models": [
+            "subscription"
+          ]
+        },
+        {
+          "mechanism": "kit",
+          "text": "a kit for sealing drafty doors and windows",
+          "models": [
+            "shop",
+            "workshop"
+          ]
+        },
+        {
+          "mechanism": "website",
+          "text": "a website where neighbors join together to get a cheaper rate",
+          "models": [
+            "club",
+            "marketplace"
+          ]
+        },
+        {
+          "mechanism": "game",
+          "text": "a game that challenges a home to use less each month",
+          "models": [
+            "shop",
+            "club"
+          ]
+        }
+      ]
+    }
+  ]
+}

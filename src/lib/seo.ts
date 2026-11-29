@@ -143,7 +143,7 @@ export function jsonLdForPage(page: PageData, site: URL | string, crumbs: Crumb[
       out.push(webApplicationLd(page, site));
       break;
     case 'puzzle-library':
-      out.push(itemListLd(puzzles.map((p) => ({ name: p.title, path: `${page.path}#p-${p.id}` })), site));
+      out.push(itemListLd(puzzles.filter((p) => 'public' in p && p.public).map((p) => ({ name: p.title, path: `${page.path}#p-${p.id}` })), site));
       break;
     case 'guide':
     case 'pillar-guide':
