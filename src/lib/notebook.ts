@@ -49,6 +49,7 @@ export interface NewNote {
 
 export const SOURCE_LABELS: Record<string, string> = {
   notebook: 'Typed here',
+  'daily-workout': 'Daily workout',
   'random-idea-generator': 'Random Idea Generator',
   'business-idea-generator': 'Business Idea Generator',
   'invention-idea-generator': 'Product Idea Generator',

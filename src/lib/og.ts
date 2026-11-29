@@ -4,6 +4,7 @@ import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
 import chapters from '../data/chapters.json';
 import { chapterIdFor } from './content';
+import { CHARACTER_FOR } from './page-art';
 import { SITE_NAME } from './seo';
 
 export const OG_WIDTH = 1200;
@@ -24,24 +25,6 @@ const css = readFileSync(join(root, 'src/styles/global.css'), 'utf8');
 const hexFor = (cssVar: string): string => {
   const name = /var\((--[\w-]+)\)/.exec(cssVar)?.[1] ?? cssVar;
   return new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`).exec(css)?.[1] ?? '#fff426';
-};
-
-/** One Bird Design character per chapter (the authors own them: src/data/rights.json). Working pairings, easy to change. */
-const CHARACTER_FOR: Record<string, string> = {
-  intro: 'pink-thumbs-1',
-  ch1: 'green-punk',
-  ch2: 'orange-spotted',
-  ch3: 'sky-blue-big',
-  ch4: 'blue-robot',
-  ch5: 'magenta-spiky',
-  ch6: 'green-flower',
-  ch7: 'orange-flame',
-  ch8: 'pink-sunburst',
-  ch9: 'green-robot',
-  ch10: 'pink-pointy',
-  ch11: 'green-teardrop',
-  ch12: 'blue-flame',
-  ch13: 'orange-mushroom',
 };
 
 const artCache = new Map<string, { src: string; w: number; h: number }>();

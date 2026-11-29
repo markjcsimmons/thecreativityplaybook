@@ -8,8 +8,11 @@ const { name } = Astro.props;
 
 <!-- Tool islands render in the default slot. The `fallback` slot is server-rendered
      example output so the page has real content without JavaScript (BRIEF §8.0). -->
-<section class="sticker my-8 overflow-hidden" aria-label={name}>
-  <div class="fill px-5 py-2"><p class="eyebrow m-0">{name}</p></div>
+<section class="tool-shell sticker my-8 overflow-hidden" aria-label={name}>
+  <div class="fill flex items-center justify-between gap-3 px-5 py-2">
+    <p class="eyebrow m-0">{name}</p>
+    <a class="btn start-link no-print !min-h-0 !px-3 !py-1 !text-base" href="#tool-start">Start now<span class="visually-hidden">, skipping the example</span></a>
+  </div>
   <div class="p-5">
     <slot />
     <noscript>

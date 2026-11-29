@@ -2,6 +2,8 @@
 import chapters from '../data/chapters.json';
 import { getAllPages } from '../lib/content';
 import { normalizePath } from '../lib/keyword-map';
+import CharacterBadge from './CharacterBadge.astro';
+import { CHARACTER_FOR, FALLBACK_CHARACTER } from '../lib/page-art';
 
 // A card links to its chapter overview only when that page exists in this build, so a
 // card can never point at a 404 (pages in review are left out of production builds).
@@ -18,17 +20,21 @@ const items = chapters
   {
     items.map((c) => (
       <li class:list={['sticker fill relative p-4', c.href && 'chapter-card']} style={`--accent: ${c.color}`}>
-        <p class="eyebrow m-0">Chapter {c.number}</p>
-        <p class="m-0 font-display text-2xl uppercase leading-tight">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="eyebrow m-0">Chapter {c.number}</p>
+            <p class="m-0 font-display text-2xl uppercase leading-tight">
           {c.href ? (
             <a href={c.href} class="chapter-link">
-              {c.title}
-              <span class="cta" aria-hidden="true" />
+              {c.title}<span class="cta" aria-hidden="true" />
             </a>
           ) : (
             c.title
           )}
-        </p>
+            </p>
+          </div>
+          <CharacterBadge id={CHARACTER_FOR[c.id] ?? FALLBACK_CHARACTER} size={56} />
+        </div>
         <p class="m-0 mt-1">{c.takeaway}</p>
       </li>
     ))
@@ -57,7 +63,7 @@ const items = chapters
     outline: none;
   }
   .cta::after {
-    content: ' \2192';
+    content: '\00a0\2192';
   }
   @media (prefers-reduced-motion: no-preference) {
     .chapter-card {

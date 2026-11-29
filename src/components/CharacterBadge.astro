@@ -1,0 +1,17 @@
+---
+import Character from './Character.astro';
+
+interface Props {
+  id: string;
+  /** Diameter of the circle in CSS pixels. */
+  size?: number;
+  eager?: boolean;
+  class?: string;
+}
+const { id, size = 64, eager = false, class: className } = Astro.props;
+---
+
+<!-- A character on a cream circle, so it stays readable on any chapter color. Always decorative. -->
+<span class:list={['char-badge', className]} style={`--size: ${size}px`} aria-hidden="true">
+  <Character id={id} height={Math.round(size * 0.72)} eager={eager} decorative />
+</span>

@@ -314,6 +314,90 @@ h4 {
   font-size: 0.85rem;
 }
 
+/* Character on a cream circle (CharacterBadge.astro) */
+.char-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border: 3px solid #111;
+  border-radius: 999px;
+  background: #fffbf0;
+}
+.char-badge img {
+  width: auto;
+  height: auto;
+  max-width: calc(var(--size) * 0.74);
+  max-height: calc(var(--size) * 0.74);
+}
+
+/* Colored page header with a character */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+}
+.page-head-title {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+/* Anton capitals are a little under 0.5em wide, so the longest word never splits. */
+.page-head h1 {
+  margin: 0;
+  font-size: min(clamp(2.1rem, 8.5vw, 4.5rem), calc(100cqi / (var(--longest) * 0.5)));
+  overflow-wrap: break-word;
+}
+.page-head .char-badge {
+  --size: 60px !important;
+}
+@media (min-width: 640px) {
+  .page-head {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+  .page-head .char-badge {
+    --size: 150px !important;
+  }
+}
+
+/* A card whose title link covers the whole card */
+.stretch-link {
+  color: inherit;
+  text-decoration: none;
+}
+.stretch-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.stretch-link:hover {
+  text-decoration: underline;
+}
+.stretch-card:focus-within {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+}
+.stretch-link:focus-visible {
+  outline: none;
+}
+
+/* "Start now" in a tool's header, shown only when the tool has an example to skip */
+.btn.start-link {
+  display: none;
+  flex: none;
+  background: #fffbf0;
+  color: #111;
+}
+.tool-shell:has(#tool-start) .btn.start-link {
+  display: inline-flex;
+}
+
 /* Oversized quotation mark motif */
 .bigquote {
   position: relative;

@@ -1,0 +1,10 @@
+---
+import Resume from '../islands/HomeResume/index.tsx';
+import { getAllPages } from '../lib/content';
+import { normalizePath } from '../lib/keyword-map';
+
+// Only link to pages that exist in this build.
+const livePaths = (await getAllPages()).map((p) => normalizePath(p.data.path));
+---
+
+<Resume client:idle livePaths={livePaths} />

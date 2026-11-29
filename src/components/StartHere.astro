@@ -1,0 +1,28 @@
+---
+import CharacterBadge from './CharacterBadge.astro';
+import { getAllPages } from '../lib/content';
+import { normalizePath } from '../lib/keyword-map';
+
+const live = new Set((await getAllPages()).map((p) => normalizePath(p.data.path)));
+const choices = [
+  { title: 'I need ideas', text: 'Roll two unrelated things and see what they make.', path: '/tools/random-idea-generator/', color: 'var(--ch-1)', art: 'green-punk' },
+  { title: "I'm stuck on a problem", text: 'Turn it into a better question.', path: '/games/whats-your-problem/', color: 'var(--ch-4)', art: 'green-flower' },
+  { title: 'Run a team session', text: "A 90-minute agenda built from the book's exercises.", path: '/exercises/team-workshop-activities/', color: 'var(--ch-7)', art: 'orange-flame' },
+].filter((c) => live.has(c.path));
+---
+
+<ul class="not-prose m-0 grid list-none gap-3 p-0" aria-label="Start here">
+  {
+    choices.map((c) => (
+      <li class="sticker stretch-card fill relative flex items-center justify-between gap-3 p-3" style={`--accent: ${c.color}`}>
+        <div>
+          <p class="m-0 font-display text-2xl uppercase leading-tight">
+            <a href={c.path} class="stretch-link">{c.title}</a>
+          </p>
+          <p class="m-0 leading-snug">{c.text}</p>
+        </div>
+        <CharacterBadge id={c.art} size={64} eager />
+      </li>
+    ))
+  }
+</ul>

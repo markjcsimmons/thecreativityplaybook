@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { nextStep } from '../../lib/next-step';
 import { getNotes, onNotebookChange, type Note } from '../../lib/notebook';
 
 type Step = 'generate' | 'pile' | 'choose' | 'launch';
@@ -43,16 +44,6 @@ export default function PipelineStrip({ current, livePaths }: Props) {
     return `${notes.filter((n) => n.stage === 'launched').length} launched`;
   };
 
-  const next = (): string => {
-    if (!notes) return '';
-    const fresh = notes.filter((n) => n.stage === 'new').length;
-    const short = notes.filter((n) => n.stage === 'shortlisted').length;
-    if (short > 0) return `${plural(short, 'idea is', 'ideas are')} shortlisted. Launch one with Blast Off.`;
-    if (fresh >= 3) return `${fresh} ideas are waiting. Choose between them with Kill the Idea.`;
-    if (notes.length > 0) return 'Pile up more ideas with Idea Spaghetti, then choose between them.';
-    return 'Make some ideas with a generator and save them to your notebook.';
-  };
-
   return (
     <nav aria-label="The path from idea to launch" class="no-print mb-5 grid gap-2">
       <ol class="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -72,7 +63,7 @@ export default function PipelineStrip({ current, livePaths }: Props) {
       </ol>
       {notes && (
         <p class="m-0" aria-live="polite">
-          <strong>Next:</strong> {next()} {current && livePaths.includes('/notebook/') && <a href="/notebook/">Open the notebook</a>}
+          <strong>Next:</strong> {nextStep(notes).text} {current && livePaths.includes('/notebook/') && <a href="/notebook/">Open the notebook</a>}
         </p>
       )}
     </nav>

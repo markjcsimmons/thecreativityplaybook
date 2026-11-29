@@ -4,6 +4,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BookCallout from '../components/BookCallout.astro';
 import EmailCapture from '../components/EmailCapture.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import CharacterBadge from '../components/CharacterBadge.astro';
+import { headerArtFor } from '../lib/page-art';
 import chapters from '../data/chapters.json';
 import { chapterIdFor, crumbsFor, getAllPages } from '../lib/content';
 import { jsonLdForPage } from '../lib/seo';
@@ -18,9 +20,12 @@ const { page } = Astro.props;
 const titles = new Map((await getAllPages()).map((p) => [normalizePath(p.data.path), p.data.h1 ?? p.data.title]));
 const crumbs = crumbsFor(page.path, titles);
 const chapterId = chapterIdFor(page.bookChapter);
-const accent = chapters.find((c) => c.id === chapterId)?.color;
+const headerArt = headerArtFor(page.path, chapterId);
+const accent = headerArt?.accent ?? chapters.find((c) => c.id === chapterId)?.color;
 const updated = page.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const isHome = page.pageType === 'home';
+// The colored header sizes its title so this many letters fit on one line (global.css).
+const longestWord = Math.max(...(page.h1 ?? page.title).split(/[\s-]+/).map((w) => w.length));
 ---
 
 <Base
@@ -35,10 +40,21 @@ const isHome = page.pageType === 'home';
 >
   <article class="wrap-narrow pt-8">
     {!isHome && <Breadcrumbs crumbs={crumbs} />}
-    <h1 class="mt-4">{page.h1 ?? page.title}</h1>
+    {
+      headerArt ? (
+        <div class="page-head sticker fill">
+          <div class="page-head-title">
+            <h1 style={`--longest: ${longestWord}`}>{page.h1 ?? page.title}</h1>
+          </div>
+          <CharacterBadge id={headerArt.character} eager />
+        </div>
+      ) : (
+        <h1 class="mt-4">{page.h1 ?? page.title}</h1>
+      )
+    }
     {
       !page.hideIntro && (
-        <p class:list={['m-0 font-slab leading-snug', page.pageType === 'tool' ? 'text-xl' : 'text-2xl']}>{page.intro ?? page.description}</p>
+        <p class:list={['m-0 font-slab leading-snug', page.pageType === 'tool' || isHome ? 'text-xl' : 'text-2xl']}>{page.intro ?? page.description}</p>
       )
     }
     {/* The date is not shown to visitors (Mark's call, 2026-11-19); it stays in the page, hidden, so the markdown twin's front matter can read it. Because it is hidden, it is not repeated as JSON-LD dateModified; the sitemap lastmod uses the same field. */}

@@ -19,21 +19,22 @@ serpNotes: "Brand page. 'creativity playbook' has almost no search volume; the h
 status: published
 reviewedBy: Mark
 author: team
-updated: 2026-11-18
+updated: 2026-11-28
 ---
 
-import Character from '../../components/Character.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
 import IfLive from '../../components/IfLive.astro';
 import ChapterCards from '../../components/ChapterCards.astro';
+import StartHere from '../../components/StartHere.astro';
+import HomeResume from '../../components/HomeResume.astro';
+import DailyWorkout from '../../islands/DailyWorkout/index.tsx';
 import quotes from '../../data/quotes.json';
 
-<div class="not-prose flex flex-wrap items-end gap-4" aria-hidden="true">
-  <Character id="pink-thumbs-1" height={130} decorative />
-  <Character id="green-punk" height={130} decorative />
-  <Character id="blue-robot" height={130} decorative />
-  <Character id="lightning-bolt" height={110} decorative />
-</div>
+<StartHere />
+
+<HomeResume />
+
+<DailyWorkout client:idle />
 
 ## Think like an artist
 
@@ -43,13 +44,9 @@ import quotes from '../../data/quotes.json';
 
 <QuoteCard quote={quotes.find((q) => q.text.startsWith('Without creativity'))} accent="var(--ch-8)" />
 
-## Try a tool
+## All the tools
 
-The Random Idea Generator turns the book's Connected and Idea Spaghetti chapters into something you can use in a minute. It is free, runs in your browser and needs no account.
-
-<p><a class="btn" href="/tools/random-idea-generator/">Open the Random Idea Generator</a></p>
-
-More free tools are on the way, and they are all collected on the [brainstorming tools](/tools/) page.
+Every tool is free, runs in your browser and needs no account. Start with the [Random Idea Generator](/tools/random-idea-generator/), or see all the [brainstorming tools](/tools/).
 
 <IfLive path="/games/">
 
