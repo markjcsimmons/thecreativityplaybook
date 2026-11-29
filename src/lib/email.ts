@@ -1,9 +1,9 @@
 /**
- * Email service adapter (BRIEF §4). The ESP is MailerLite (Mark, 2026-11-29), used
- * when `MAILERLITE_API_KEY` is set; without it a stub stands in. The sign-up function
- * calls `getEmailProvider()`; API keys stay in server-side env vars and never reach
- * the browser. Double opt-in is the ESP's job: it is a setting in the MailerLite
- * account, which must be on.
+ * Email service adapter (BRIEF §4). The ESP is Kit (Mark, 2026-11-29: its free plan holds far
+ * more people than MailerLite's), used when `KIT_API_KEY` is set; without it a stub stands in.
+ * The sign-up function calls `getEmailProvider()`; API keys stay in server-side env vars and
+ * never reach the browser. Double opt-in is Kit's job: each sign-up is added to a Kit form whose
+ * confirmation email must be on (and, for a file, set to deliver it).
  */
 export type SubscribeRequest = {
   email: string;
@@ -36,45 +36,59 @@ export const stubProvider: EmailProvider = {
 
 type Env = Record<string, string | undefined>;
 
-/** The environment variable holding the MailerLite group for each thing a visitor can ask for. */
-const GROUP_VARIABLES: Record<string, string> = { puzzles: 'MAILERLITE_GROUP_PUZZLES', 'template-bundle': 'MAILERLITE_GROUP_TEMPLATES' };
-const DELIVERED_BY_EMAIL = new Set(['template-bundle']);
+/** The environment variable holding the Kit form for each thing a visitor can ask for. */
+const FORM_VARIABLES: Record<string, string> = {
+  puzzles: 'KIT_FORM_PUZZLES',
+  'template-bundle': 'KIT_FORM_TEMPLATES',
+  'launch-alert': 'KIT_FORM_LAUNCH',
+};
+
+const SITE = 'https://thecreativityplaybook.com';
+
+/** Where the sign-up happened, as the address Kit records against it. */
+const referrer = (source: string) => (source.startsWith('page:/') ? `${SITE}${source.slice(5)}` : `${SITE}/?source=${encodeURIComponent(source)}`);
 
 /**
- * MailerLite's create-or-update call (developers.mailerlite.com/docs/subscribers.html). No
- * `status` is sent, so the account's double opt-in setting decides it, and someone who has
- * unsubscribed is not switched back on. `source` and `magnet` are kept only if the account has
- * custom fields with those keys. Each sign-up is filed in the group for what was asked for
- * (GROUP_VARIABLES), which is what starts the email that delivers it.
+ * Two calls (developers.kit.com, API v4): create the person, then add them to the form for what
+ * they asked for, which is what sends the confirmation email. A new person starts `inactive`, so
+ * they are not on the list until they confirm; creating someone who already exists leaves their
+ * state alone.
  */
-export function mailerLiteProvider(apiKey: string, env: Env = {}, send: typeof fetch = fetch): EmailProvider {
+export function kitProvider(apiKey: string, env: Env = {}, send: typeof fetch = fetch): EmailProvider {
+  const post = (path: string, body: unknown) =>
+    send(`https://api.kit.com/v4${path}`, {
+      method: 'POST',
+      headers: { 'X-Kit-Api-Key': apiKey, 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+  // The step and status only: a response can repeat the address, which does not belong in logs.
+  const refused = (step: string, status: number) => console.error(`[email:kit] ${step} refused with status ${status}`);
+
   return {
-    name: 'mailerlite',
+    name: 'kit',
     async subscribe(req) {
       if (!isValidEmail(req.email)) return { ok: false, error: 'invalid-email' };
-      const variable = GROUP_VARIABLES[req.magnet];
-      const groupId = (variable && env[variable]) || env.MAILERLITE_GROUP_ID;
-      // A file is delivered by the group's automation: without its own group it would never arrive.
-      if (DELIVERED_BY_EMAIL.has(req.magnet) && !(variable && env[variable])) {
-        console.error(`[email:mailerlite] no ${variable ?? 'group'} set: sign-up refused`);
+      const variable = FORM_VARIABLES[req.magnet];
+      const formId = (variable && env[variable]) || undefined;
+      // No form means no confirmation email, so nothing the visitor was promised would arrive.
+      if (!formId) {
+        console.error(`[email:kit] no ${variable ?? 'form for this sign-up'} set: sign-up refused`);
         return { ok: false, error: 'not-configured' };
       }
       try {
-        const res = await send('https://connect.mailerlite.com/api/subscribers', {
-          method: 'POST',
-          headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({
-            email: req.email,
-            fields: { ...(req.firstName ? { name: req.firstName } : {}), source: req.source, magnet: req.magnet },
-            ...(groupId ? { groups: [groupId] } : {}),
-          }),
-        });
-        if (res.status === 200 || res.status === 201) return { ok: true, pending: true };
-        // The status only: the response can repeat the address, which does not belong in logs.
-        console.error(`[email:mailerlite] refused with status ${res.status}`);
-        return { ok: false, error: res.status === 422 ? 'invalid-email' : 'provider-error' };
+        const created = await post('/subscribers', { email_address: req.email, state: 'inactive', ...(req.firstName ? { first_name: req.firstName } : {}) });
+        if (!created.ok) {
+          refused('creating the subscriber', created.status);
+          return { ok: false, error: created.status === 422 ? 'invalid-email' : 'provider-error' };
+        }
+        const added = await post(`/forms/${encodeURIComponent(formId)}/subscribers`, { email_address: req.email, referrer: referrer(req.source) });
+        if (!added.ok) {
+          refused('adding to the form', added.status);
+          return { ok: false, error: 'provider-error' };
+        }
+        return { ok: true, pending: true };
       } catch {
-        console.error('[email:mailerlite] could not be reached');
+        console.error('[email:kit] could not be reached');
         return { ok: false, error: 'provider-error' };
       }
     },
@@ -85,12 +99,12 @@ export function mailerLiteProvider(apiKey: string, env: Env = {}, send: typeof f
 const unconfigured: EmailProvider = {
   name: 'unconfigured',
   async subscribe() {
-    console.error('[email] no MAILERLITE_API_KEY: sign-up refused');
+    console.error('[email] no KIT_API_KEY: sign-up refused');
     return { ok: false, error: 'not-configured' };
   },
 };
 
 export function getEmailProvider(env: Env = {}): EmailProvider {
-  if (env.MAILERLITE_API_KEY) return mailerLiteProvider(env.MAILERLITE_API_KEY, env);
+  if (env.KIT_API_KEY) return kitProvider(env.KIT_API_KEY, env);
   return env.VERCEL_ENV === 'production' ? unconfigured : stubProvider;
 }

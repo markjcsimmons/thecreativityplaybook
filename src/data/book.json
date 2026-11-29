@@ -19,7 +19,7 @@
     "amazon": { "us": null, "uk": null, "ca": null, "au": null }
   },
   "waitlistOpen": false,
-  "puzzleSignupOpen": false,
-  "templateBundleOpen": false,
+  "puzzleSignupOpen": true,
+  "templateBundleOpen": true,
   "waitlistMagnet": "launch-alert"
 }
