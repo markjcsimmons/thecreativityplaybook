@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BookCallout from '../components/BookCallout.astro';
 import EmailCapture from '../components/EmailCapture.astro';
+import book from '../data/book.json';
 import RelatedLinks from '../components/RelatedLinks.astro';
 import CharacterBadge from '../components/CharacterBadge.astro';
 import { headerArtFor } from '../lib/page-art';
@@ -66,7 +67,24 @@ const longestWord = Math.max(...(page.h1 ?? page.title).split(/[\s-]+/).map((w) 
     <slot name="after-body" />
 
     <BookCallout chapter={chapterId} />
-    <EmailCapture source={`page:${page.path}`} />
+    {
+      // Template pages offer all the templates in one file once that sign-up is on, in place of the waitlist form.
+      page.pageType === 'template' && book.templateBundleOpen ? (
+        <EmailCapture
+          id="bundle"
+          open
+          source={`page:${page.path}`}
+          magnet="template-bundle"
+          heading="Get all four templates in one file"
+          blurb="The brainstorm sheet, empathy map, mind map and launch plan as one PDF, ready to print. Leave your email and we'll send it. We'll also email you when the book comes out."
+          button="Send them"
+          success="Nearly there. Check your inbox and confirm your email, and the templates will follow."
+          consent="We use your email to send the templates and to tell you about the book. You can leave any time."
+        />
+      ) : (
+        <EmailCapture source={`page:${page.path}`} />
+      )
+    }
     <RelatedLinks path={page.path} />
   </article>
 </Base>

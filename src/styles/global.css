@@ -425,8 +425,9 @@ h4 {
 }
 
 @media print {
-  header,
-  footer,
+  /* The site's header and footer only: worksheets have a <header> of their own, with the title and date. */
+  body > header,
+  body > footer,
   .no-print {
     display: none !important;
   }

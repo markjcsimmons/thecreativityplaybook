@@ -8,8 +8,15 @@ interface Props {
   heading?: string;
   blurb?: string;
   id?: string;
-  /** Show the form even while `book.waitlistOpen` is false (styleguide only). */
+  /** Whether the form shows. Defaults to the book waitlist's switch; other sign-ups pass their own. */
+  open?: boolean;
+  /** Show the form even while `open` is false (styleguide only). */
   force?: boolean;
+  button?: string;
+  /** Said once the address is accepted. */
+  success?: string;
+  /** The line under the form saying what the address is for. */
+  consent?: string;
 }
 const {
   source,
@@ -17,17 +24,21 @@ const {
   heading = 'Get the launch-day alert',
   blurb = `The Creativity Playbook is coming in ${book.launchYear}. Leave your email and we'll tell you the day it's out.`,
   id = 'waitlist',
+  open = book.waitlistOpen,
   force = false,
+  button = 'Tell me',
+  success = 'Nearly there. Check your inbox and confirm your email.',
+  consent = "We use your email only for this. You'll confirm it first, and you can leave any time.",
 } = Astro.props;
 const fieldId = `${id}-email`;
 ---
 
 {
-  (book.waitlistOpen || force) && (
+  (open || force) && (
     <section {id} class="sticker fill my-10 p-5 sm:p-7" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} class="!mt-0 !text-3xl">{heading}</h2>
       <p class="mt-0 max-w-prose">{blurb}</p>
-      <form method="post" action="/api/subscribe" class="email-capture grid gap-3 sm:grid-cols-[1fr_auto]" data-source={source} data-magnet={magnet}>
+      <form method="post" action="/api/subscribe" class="email-capture grid gap-3 sm:grid-cols-[1fr_auto]" data-source={source} data-magnet={magnet} data-success={success}>
         <input type="hidden" name="source" value={source} />
         <input type="hidden" name="magnet" value={magnet} />
         <div class="visually-hidden" aria-hidden="true">
@@ -37,10 +48,10 @@ const fieldId = `${id}-email`;
           <label for={fieldId} class="font-bold">Email</label>
           <input id={fieldId} class="field" type="email" name="email" required autocomplete="email" inputmode="email" />
         </div>
-        <button class="btn btn-ghost self-end" type="submit">Tell me</button>
+        <button class="btn btn-ghost self-end" type="submit">{button}</button>
         <p class="email-capture-status m-0 sm:col-span-2" role="status" aria-live="polite"></p>
       </form>
-      <p class="mb-0 mt-3 text-sm">We use your email only for this. You'll confirm it first, and you can leave any time.</p>
+      <p class="mb-0 mt-3 text-sm">{consent} <a class="underline" href="/privacy/">How we use your email</a>.</p>
     </section>
   )
 }
@@ -63,7 +74,7 @@ const fieldId = `${id}-email`;
         });
         const data = (await res.json().catch(() => ({}))) as { ok?: boolean };
         if (res.ok && data.ok) {
-          status.textContent = 'Nearly there. Check your inbox and confirm your email.';
+          status.textContent = form.dataset.success ?? '';
           track('email_signup', { source: form.dataset.source ?? '', magnet: form.dataset.magnet ?? '' });
           form.reset();
         } else {

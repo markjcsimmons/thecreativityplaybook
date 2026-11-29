@@ -20,5 +20,6 @@
   },
   "waitlistOpen": false,
   "puzzleSignupOpen": false,
+  "templateBundleOpen": false,
   "waitlistMagnet": "launch-alert"
 }

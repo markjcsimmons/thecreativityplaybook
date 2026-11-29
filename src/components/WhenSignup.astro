@@ -2,13 +2,16 @@
 import book from '../data/book.json';
 
 /**
- * Shows its content only while the puzzle sign-up is switched on (or, with `open={false}`, only
- * while it is off), so the privacy page and the puzzles page never describe the wrong state.
+ * Shows its content only while an email sign-up is switched on (or, with `open={false}`, only
+ * while none is), so the privacy page and the puzzles page never describe the wrong state.
+ * `only="puzzles"` asks about the puzzle sign-up alone.
  */
 interface Props {
   open?: boolean;
+  only?: 'puzzles';
 }
-const { open = true } = Astro.props;
+const { open = true, only } = Astro.props;
+const on = only === 'puzzles' ? book.puzzleSignupOpen : book.puzzleSignupOpen || book.templateBundleOpen;
 ---
 
-{book.puzzleSignupOpen === open && <slot />}
+{on === open && <slot />}

@@ -34,17 +34,31 @@ export const stubProvider: EmailProvider = {
   },
 };
 
+type Env = Record<string, string | undefined>;
+
+/** The environment variable holding the MailerLite group for each thing a visitor can ask for. */
+const GROUP_VARIABLES: Record<string, string> = { puzzles: 'MAILERLITE_GROUP_PUZZLES', 'template-bundle': 'MAILERLITE_GROUP_TEMPLATES' };
+const DELIVERED_BY_EMAIL = new Set(['template-bundle']);
+
 /**
  * MailerLite's create-or-update call (developers.mailerlite.com/docs/subscribers.html). No
  * `status` is sent, so the account's double opt-in setting decides it, and someone who has
  * unsubscribed is not switched back on. `source` and `magnet` are kept only if the account has
- * custom fields with those keys. `MAILERLITE_GROUP_ID` optionally files sign-ups in a group.
+ * custom fields with those keys. Each sign-up is filed in the group for what was asked for
+ * (GROUP_VARIABLES), which is what starts the email that delivers it.
  */
-export function mailerLiteProvider(apiKey: string, groupId?: string, send: typeof fetch = fetch): EmailProvider {
+export function mailerLiteProvider(apiKey: string, env: Env = {}, send: typeof fetch = fetch): EmailProvider {
   return {
     name: 'mailerlite',
     async subscribe(req) {
       if (!isValidEmail(req.email)) return { ok: false, error: 'invalid-email' };
+      const variable = GROUP_VARIABLES[req.magnet];
+      const groupId = (variable && env[variable]) || env.MAILERLITE_GROUP_ID;
+      // A file is delivered by the group's automation: without its own group it would never arrive.
+      if (DELIVERED_BY_EMAIL.has(req.magnet) && !(variable && env[variable])) {
+        console.error(`[email:mailerlite] no ${variable ?? 'group'} set: sign-up refused`);
+        return { ok: false, error: 'not-configured' };
+      }
       try {
         const res = await send('https://connect.mailerlite.com/api/subscribers', {
           method: 'POST',
@@ -76,7 +90,7 @@ const unconfigured: EmailProvider = {
   },
 };
 
-export function getEmailProvider(env: Record<string, string | undefined> = {}): EmailProvider {
-  if (env.MAILERLITE_API_KEY) return mailerLiteProvider(env.MAILERLITE_API_KEY, env.MAILERLITE_GROUP_ID);
+export function getEmailProvider(env: Env = {}): EmailProvider {
+  if (env.MAILERLITE_API_KEY) return mailerLiteProvider(env.MAILERLITE_API_KEY, env);
   return env.VERCEL_ENV === 'production' ? unconfigured : stubProvider;
 }

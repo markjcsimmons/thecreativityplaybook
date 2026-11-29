@@ -36,3 +36,6 @@ npm-debug.log*
 !/Creativity Playbook/design-sample/
 /Creativity Playbook/design-sample/*
 !/Creativity Playbook/design-sample/README.md
+
+# The sign-up gift (npm run pdfs), uploaded to the email service. Not committed: the repo is public.
+/email-files/
