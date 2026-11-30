@@ -428,5 +428,285 @@
   "techniqueSlug": "reframing",
   "difficulty": 3,
   "original": true
+ },
+ {
+  "id": "two-padlocks",
+  "title": "Two Keys, One Gate",
+  "setup": "Two neighbors share a gate with a chain on it. Each has their own padlock and key and will not give a copy to the other. How can either one open the gate alone?",
+  "hints": [
+   "Does a padlock have to lock the chain to the gate?",
+   "What else could a padlock be locked to?"
+  ],
+  "answer": "They join the two padlocks to each other, so each lock is a link in the chain. Opening either one breaks the loop.",
+  "thinkingMove": "Question what each part is for. A lock can be part of the thing it locks.",
+  "techniqueSlug": "challenge-assumptions",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "walking-map",
+  "title": "The Wrong Map",
+  "setup": "A hiking club prefers a map on which many of the distances are badly wrong. Why would they want it?",
+  "hints": [
+   "Miles are not the only thing a walker wants to know.",
+   "Which feels longer, a flat mile or a steep one?"
+  ],
+  "answer": "The map is drawn by walking time instead of distance. Steep stretches are drawn longer and easy ones shorter, so the walkers can see at a glance how long a route will take.",
+  "thinkingMove": "Measure what the user cares about, even if it breaks the usual rule.",
+  "techniqueSlug": "perspective-taking",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "waiting-lawn",
+  "title": "The Missing Paths",
+  "setup": "A new college opens with large lawns between its buildings and no paths at all. The designer did this on purpose and plans to add paths later. Why wait?",
+  "hints": [
+   "Who knows best where the paths should go?",
+   "What happens to grass that many people walk over?"
+  ],
+  "answer": "After a few months the worn tracks show where people actually walk. Paths laid there will be used, and the rest of the grass will be left alone.",
+  "thinkingMove": "Watch what people do before deciding what they should do.",
+  "techniqueSlug": "perspective-taking",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "longer-route",
+  "title": "The Longer Way Home",
+  "setup": "A delivery driver in a busy American city chooses a route that is longer than the shortest one, and regularly finishes sooner. The roads are no faster. How?",
+  "hints": [
+   "Count something other than miles.",
+   "Which turns make a driver wait the longest?"
+  ],
+  "answer": "The route is planned around right turns, avoiding left turns across oncoming traffic. Less time spent waiting more than makes up for the extra distance.",
+  "thinkingMove": "Find where the time really goes before shortening anything.",
+  "techniqueSlug": "reframing",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "backward-hangers",
+  "title": "The Backward Hangers",
+  "setup": "Every January, Priya turns all the hangers in the closet to face the wrong way. By December the closet tells Priya something. What, and how?",
+  "hints": [
+   "What happens to a hanger after its clothes are worn?",
+   "Which hangers will never get turned?"
+  ],
+  "answer": "Each time something is worn, it goes back with the hanger the normal way round. Any hanger still backward in December holds clothes that were not worn all year.",
+  "thinkingMove": "Set things up so that normal use records the answer for you.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "three-socks",
+  "title": "Socks in Threes",
+  "setup": "A shop starts selling identical socks in packs of three, and busy parents love it. Why would anyone want an odd number of socks?",
+  "hints": [
+   "What usually happens to socks over time?",
+   "What is the third one waiting for?"
+  ],
+  "answer": "It is a spare. When one sock gets lost or wears through, there is still a matching pair.",
+  "thinkingMove": "Question the usual unit. Pairs are a habit, not a law.",
+  "techniqueSlug": "challenge-assumptions",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "keys-in-fridge",
+  "title": "Keys in the Fridge",
+  "setup": "Before sitting down to work at a friend’s house, Dev puts the car keys in the friend’s fridge. Dev is not absent-minded. Why do it?",
+  "hints": [
+   "What else of Dev’s is in the fridge?",
+   "What is Dev sure to do before going home?"
+  ],
+  "answer": "Dev has food in the fridge to take home. Dev cannot drive off without the keys, so fetching them is a reminder that cannot be missed.",
+  "thinkingMove": "Tie the thing you might forget to the thing you cannot leave without.",
+  "techniqueSlug": "random-connections",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "painted-outlines",
+  "title": "The Missing Wrench",
+  "setup": "A workshop has hundreds of tools and no list, camera or person in charge of them. Anyone can see in a second which tool has not been put back. How?",
+  "hints": [
+   "Each tool has a place on the wall.",
+   "What could the wall show when the place is empty?"
+  ],
+  "answer": "The outline of each tool is painted where it hangs, so a missing tool leaves a visible shape.",
+  "thinkingMove": "Make the absence of something as visible as its presence.",
+  "techniqueSlug": "reframing",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "coin-on-ice",
+  "title": "The Coin in the Freezer",
+  "setup": "Before a long trip, Ana leaves a coin on top of a cup of frozen water in the freezer. On returning, Ana knows whether the power was off for long. How?",
+  "hints": [
+   "Where could the coin end up?",
+   "Water that melts can freeze again. The coin remembers."
+  ],
+  "answer": "If the ice melted, the coin sank before the water froze again. A coin at the bottom or in the middle means the freezer thawed; a coin still on top means it stayed frozen.",
+  "thinkingMove": "Leave behind something that changes only if the thing you care about happens.",
+  "techniqueSlug": "random-connections",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "chalk-tire",
+  "title": "The Chalk Mark",
+  "setup": "A man in uniform draws a small chalk mark on the tire of a parked car and walks away. Two hours later he comes back to look at it. Why?",
+  "hints": [
+   "Parking here is free, but not forever.",
+   "What would happen to the mark if the car were driven?"
+  ],
+  "answer": "He is a parking attendant checking the time limit. If the mark is still in the same place, the car has not moved.",
+  "thinkingMove": "Make a mark that changes only if the thing you care about happens.",
+  "techniqueSlug": "random-connections",
+  "difficulty": 1,
+  "original": true
+ },
+ {
+  "id": "marked-egg",
+  "title": "The Cross on the Egg",
+  "setup": "A cook draws a pencil cross on three of the eggs before putting them back in the carton. Why mark only those?",
+  "hints": [
+   "They look the same as the others from outside.",
+   "Something has already happened to them."
+  ],
+  "answer": "Those three are hard-boiled. The cross stops anyone cracking one by mistake, or expecting a raw one to be cooked.",
+  "thinkingMove": "When two things look alike but behave differently, add the difference where it can be seen.",
+  "techniqueSlug": "reframing",
+  "difficulty": 1,
+  "original": true
+ },
+ {
+  "id": "paint-band",
+  "title": "The Band Across the Can",
+  "setup": "Before starting to paint, Rita stretches a rubber band over the top of the open can, straight across the middle. What is it for?",
+  "hints": [
+   "What do you do with extra paint on a brush?",
+   "Where does that paint usually end up?"
+  ],
+  "answer": "Rita wipes the brush against the band. Extra paint drips back into the can instead of building up around the rim.",
+  "thinkingMove": "A tiny added part can remove a whole mess.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 1,
+  "original": true
+ },
+ {
+  "id": "far-alarm",
+  "title": "The Distant Alarm",
+  "setup": "Nina’s alarm clock used to sit beside the bed. Now Nina puts it on the far side of the room every night, and has not been late since. Why does it help?",
+  "hints": [
+   "Turning it off is the easy part.",
+   "What does Nina have to do to reach it?"
+  ],
+  "answer": "Nina has to get out of bed to turn it off, and once standing is much less likely to go back to sleep.",
+  "thinkingMove": "Make the thing you want to avoid harder than the thing you want to do.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 1,
+  "original": true
+ },
+ {
+  "id": "refused-letters",
+  "title": "The Refused Letters",
+  "setup": "In a country where the person receiving a letter pays the postage, a poor man writes to his sister every month. She looks at each envelope, refuses it and sends it back. Both are delighted. Why?",
+  "hints": [
+   "What can she see without paying?",
+   "The message does not have to be inside."
+  ],
+  "answer": "They agreed a code in advance, written in small marks on the outside. She reads the news from the envelope and never pays for the letter.",
+  "thinkingMove": "Look at the whole object, not only the part meant to carry the message.",
+  "techniqueSlug": "challenge-assumptions",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "horse-raft",
+  "title": "Weighing the Horse",
+  "setup": "A farmer must find the weight of a horse. All the farmer has is a bathroom scale, a pond, a flat raft big enough for the horse, and plenty of stones. How?",
+  "hints": [
+   "What does the raft do when something heavy steps onto it?",
+   "Could something else make it sit just as low?"
+  ],
+  "answer": "Lead the horse onto the raft and mark the water level on its side. Take the horse off and load stones until the raft sinks to the same mark. Weigh the stones a few at a time and add them up.",
+  "thinkingMove": "Swap the thing you cannot measure for many small things that you can.",
+  "techniqueSlug": "reframing",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "unbought-size",
+  "title": "The Size Nobody Buys",
+  "setup": "A cinema adds a third size of popcorn. Hardly anyone ever buys it, yet takings from popcorn rise and the cinema keeps it on the menu. Why?",
+  "hints": [
+   "The new size costs almost as much as the largest.",
+   "What does it make the largest size look like?"
+  ],
+  "answer": "It is there to be compared with. A middle size priced close to the large makes the large look like a bargain, so more people buy the large.",
+  "thinkingMove": "People judge a choice by what sits beside it.",
+  "techniqueSlug": "perspective-taking",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "paid-to-leave",
+  "title": "Money to Quit",
+  "setup": "At the end of the first week of training, a company offers every new employee a cash payment to resign, and it hopes some will take it. Why pay people to leave?",
+  "hints": [
+   "What does saying no to the money tell you?",
+   "Which costs more: the payment or the wrong hire?"
+  ],
+  "answer": "It sorts people. Those who do not want the job take the money early, and those who stay have chosen to. That is cheaper than keeping unhappy staff for months.",
+  "thinkingMove": "An offer can be a test. Watch who turns it down.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 3,
+  "original": true
+ },
+ {
+  "id": "one-ring",
+  "title": "The Unanswered Call",
+  "setup": "Every evening Asha phones her brother and hangs up before he can possibly answer. He is always pleased. Why?",
+  "hints": [
+   "What does a missed call cost?",
+   "What had they agreed beforehand?"
+  ],
+  "answer": "One short ring is their signal that she has got home safely. He gets the message without either of them paying for a call.",
+  "thinkingMove": "A signal can carry meaning without carrying words.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 2,
+  "original": true
+ },
+ {
+  "id": "cork-key",
+  "title": "The Odd Keyring",
+  "setup": "Marco’s single key hangs from a fat lump of cork that is far bigger than the key itself. Why put up with it?",
+  "hints": [
+   "Where does Marco spend weekends?",
+   "What would happen if the key slipped from his hand there?"
+  ],
+  "answer": "It is the key to his boat. If it drops into the water, the cork keeps it afloat.",
+  "thinkingMove": "Think about the worst place a thing could fall.",
+  "techniqueSlug": "adding-constraints",
+  "difficulty": 1,
+  "original": true
+ },
+ {
+  "id": "bitter-battery",
+  "title": "The Nasty Taste",
+  "setup": "A maker coats a small, shiny product with one of the most bitter substances there is, though nobody is meant to eat it. Why?",
+  "hints": [
+   "Who puts shiny things in their mouth anyway?",
+   "What would a bitter taste make them do?"
+  ],
+  "answer": "It is a coin-sized battery. A small child who puts it in their mouth spits it out because of the taste instead of swallowing it.",
+  "thinkingMove": "If you cannot stop someone reaching a thing, change what happens when they do.",
+  "techniqueSlug": "perspective-taking",
+  "difficulty": 1,
+  "original": true
  }
 ]

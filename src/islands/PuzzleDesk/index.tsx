@@ -16,7 +16,7 @@ const NO_SCRIPT = '<style>.puzzle-desk{min-height:0!important}</style><p><strong
  * below jumps (Lighthouse's layout shift limit, checked in CI). The heights are the tallest of
  * the first view at each screen width (1rem is 18px here); re-measure if puzzles get much longer.
  */
-const HOLD = 'min-h-[50rem] min-[360px]:min-h-[46rem] min-[400px]:min-h-[43rem] sm:min-h-[36rem]';
+const HOLD = 'min-h-[52rem] min-[360px]:min-h-[48rem] min-[400px]:min-h-[45rem] sm:min-h-[36rem]';
 
 const levelName = (level: Level) => LEVELS.find((l) => l.value === level)!.label;
 
