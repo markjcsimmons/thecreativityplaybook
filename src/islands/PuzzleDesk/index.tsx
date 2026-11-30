@@ -8,7 +8,15 @@ import SubscribeDialog from './SubscribeDialog';
 const VAULT = (puzzles as Puzzle[]).filter((p) => !p.public);
 const TOOL = 'puzzle-desk';
 
-const NO_SCRIPT = '<p><strong>The puzzle of the day needs JavaScript.</strong> The puzzles listed below work without it.</p>';
+// Without scripts nothing will fill the space held below, so it is given back.
+const NO_SCRIPT = '<style>.puzzle-desk{min-height:0!important}</style><p><strong>The puzzle of the day needs JavaScript.</strong> The puzzles listed below work without it.</p>';
+
+/**
+ * The puzzles arrive after the page is drawn, so their space is held from the start and nothing
+ * below jumps (Lighthouse's layout shift limit, checked in CI). The heights are the tallest of
+ * the first view at each screen width (1rem is 18px here); re-measure if puzzles get much longer.
+ */
+const HOLD = 'min-h-[50rem] min-[360px]:min-h-[46rem] min-[400px]:min-h-[43rem] sm:min-h-[36rem]';
 
 const levelName = (level: Level) => LEVELS.find((l) => l.value === level)!.label;
 
@@ -99,7 +107,7 @@ export default function PuzzleDesk({ signupOpen = false }: { signupOpen?: boolea
   };
 
   return (
-    <div class="not-prose my-8 grid grid-cols-1 gap-6">
+    <div class={`puzzle-desk not-prose my-8 grid grid-cols-1 content-start gap-6 ${HOLD}`}>
       {/* Set as raw HTML: with scripts on, the browser reads noscript content as text, which breaks hydration. */}
       <noscript dangerouslySetInnerHTML={{ __html: NO_SCRIPT }} />
 
