@@ -45,3 +45,6 @@ All 17 core items are as written in the brief and the CSV. Details that differ f
 - Site pages: the Analogical Thinking page still tells the NASA and Pringles stories as fact, and Visualization Techniques still repeats the unsourced ‘no sketching’ claim. Both are published. A separate session (started 2026-12-01) is bringing them into line with the hedged book text and setting both to `status: review`; its result is not in this log yet. If you change C6-33 (for example to the Velcro swap), the pages need another pass.
 - Facts not verified (see the brief): Ken Robinson’s Mahler story; the Leonardo motto beyond a secondary source; John Kao’s *Jamming*; the Guardian date; the Monty Python cast and quotations; the leaf story and the NASA yo-yo story.
 - Older open items: Chapter 3 C3-39 to C3-41; Chapter 4 C4-35 and C4-36; the doubtful and unverified fact-check items; Dave’s approval for changed passages in Chapters 1-5, including Chapter 5’s held footnotes C5-30 to C5-32.
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.

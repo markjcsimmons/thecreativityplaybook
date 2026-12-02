@@ -24,3 +24,6 @@ Mark approved the Core items. They are in the manuscript, the EPUB and the desig
 - **Check just before print:** the New York congestion pricing appeal.
 - **Board art:** still says 'How can we …?'; the new section recommends 'might'.
 - **EPUB:** well-formed XML only, not run through epubcheck or tested on a device.
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.

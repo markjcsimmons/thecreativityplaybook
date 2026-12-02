@@ -33,3 +33,6 @@ The approved items add about 853 words by the brief's own count (core +924, less
 - **Lord Neidpath and Amanda Feilding:** the claims about his 1996 operation, her 1970 trepanation, her charity and her death in 2025 rest on Wikipedia. Check them against a better source before print.
 - **Dave** approves the held footnotes and any change to his emails (none made).
 - **Site pages** that repeat the old Chapter 5 claims (`whole-brain-thinking.mdx`, `chapter-left-brain-meet-mr-right.mdx`) are published and need a separate update.
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.

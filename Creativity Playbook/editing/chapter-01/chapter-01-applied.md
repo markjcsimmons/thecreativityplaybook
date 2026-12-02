@@ -56,3 +56,6 @@ All nine were approved and applied to the manuscript, the EPUB and the designed 
 - Dave must approve C1-42 and the earlier Kaya, Villaraigosa and mind-map changes.
 - The AI studies were checked at abstract level only; the Koivisto correction notice (2024) was not read; the Jancy Chang name and quote were not re-checked.
 - Net body-text change this round: +91 words by count, about +690 words in all (13%).
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.

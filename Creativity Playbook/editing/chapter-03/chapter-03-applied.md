@@ -30,3 +30,6 @@ Mark approved the Core items. They are in the manuscript, the EPUB and the desig
 - **Board game:** "page 234" for the answers is the old page number and needs the new one. The questions and answers were not checked.
 - **EPUB:** well-formed XML only, not run through epubcheck or tested on a device.
 - **Opener photo:** sharpness not checked at print size.
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.

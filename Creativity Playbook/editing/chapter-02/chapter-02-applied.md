@@ -50,3 +50,6 @@ Items C2-01 to C2-14 were approved and applied to the manuscript, the EPUB and t
 
 ## Net words
 The CSV counts +557 words (core +504, optional +53). I did not re-measure the finished text; the chapter body is about 3,600 words, so the change is about 15 percent.
+
+## Voice pass (2026-12-01)
+The new writing in this chapter was reworked to read less like AI; see `editing/voice-pass/voice-pass-log.md` for each change. The CSV and brief keep the first-draft wording as a record of what was approved.
